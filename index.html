@@ -9,15 +9,17 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:90px}
-/* خلفية اللوجو المتكررة: عدّل --pat للشفافية و background-size للحجم */
+/* خلفية اللوجو المتكررة */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("logo.png") center top/150px auto repeat;opacity:var(--pat)}
-header{text-align:center;padding:22px 20px 16px;background:#fff;border-bottom:3px solid var(--gold)}
-.logo{display:block;margin:0 auto;width:min(72%,320px);height:auto}
-header p{margin:10px 0 0;color:#1f4d3a;font-size:14px;font-weight:bold}
+/* هيدر أكثر تماسكًا */
+header{text-align:center;padding:18px 16px 8px;background:var(--bg);border-bottom:0;position:relative;z-index:1}
+.logo{display:block;margin:0 auto;width:min(66%,290px);height:auto}
+header p{margin:7px 0 0;color:#1f4d3a;font-size:14px;font-weight:bold}
 .note{background:var(--gold);color:#1b1b1b;text-align:center;font-size:13px;font-weight:bold;padding:8px 12px}
-.hero{text-align:center;padding:14px 16px 6px}
-.hero img{display:block;margin:0 auto 14px;width:min(78%,360px);height:auto;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
-.cta{display:flex;gap:10px;justify-content:center;max-width:420px;margin:0 auto 16px}
+/* دمج صورة المنتجات مع منطقة اللوجو */
+.hero{text-align:center;padding:0 12px 12px;margin-top:-8px;position:relative;background:var(--bg)}
+.hero img{display:block;margin:0 auto;width:min(94%,520px);height:auto;max-height:520px;object-fit:contain; -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 5%,#000 18%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 5%,#000 18%,#000 76%,transparent 100%)}
+.cta{display:flex;gap:10px;justify-content:center;max-width:420px;margin:0 auto 16px;position:relative}
 .cta a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:bold;font-size:15px;text-decoration:none;border:2px solid var(--g)}
 .cta .b1{background:var(--g);color:#fff}
 .cta .b2{background:transparent;color:var(--g)}
@@ -38,7 +40,6 @@ h2{font-size:20px;margin:26px 16px 12px;color:var(--g)}
 .sale{font-size:11px;font-weight:bold;color:#c0392b;margin:-4px 0 8px}
 .badge.out{background:#c0392b;color:#fff}
 .card.out .img img{filter:grayscale(1);opacity:.55}
-button:disabled{background:#9aa39e;color:#fff;cursor:not-allowed;opacity:.8}
 .badge{position:absolute;top:8px;right:8px;z-index:1;background:#111;color:var(--gold);font-size:11px;font-weight:bold;padding:4px 9px;border-radius:999px}
 select,input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
 button{border:0;border-radius:12px;padding:11px;font:inherit;font-weight:bold;cursor:pointer;background:var(--g);color:#fff;margin-top:auto}
@@ -74,6 +75,7 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .lb .lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;width:42px;height:42px;border-radius:50%;padding:0;margin:0;background:rgba(255,255,255,.22);color:#fff;font-size:18px}
 .wa{background:#25d366;color:#0b2b16;width:100%;padding:14px;font-size:16px}
 .x{background:none;color:var(--mut);width:100%;margin-top:6px}
+@media(max-width:480px){.logo{width:min(70%,270px)}.hero img{width:100%;max-height:none}.hero{padding-left:8px;padding-right:8px}}
 </style>
 </head>
 <body>
@@ -120,7 +122,6 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 const WA = "201025611482";
 document.getElementById("wafab").href = "https://wa.me/"+WA+"?text="+encodeURIComponent("أهلاً نادين بيوتي، عندي استفسار");
 const scents = ["Vanilla","J'adore","Good Girl","Crazy Love","Bleu Chanel","Gucci","Scandal"];
-// لإضافة منتج أو بوكس جديد: أضف سطر في القايمة، وللصورة اكتب اسم الملف في img
 const boxes = [
   {id:"b1",name:"البوكس العادي",price:1570,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
   {id:"b2",name:"برو بوكس",price:1970,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست",img:"box2.jpg"},
@@ -144,46 +145,21 @@ const img = p => '<div class="img">' + (p.soldout ? '<span class="badge out">س�
 
 document.getElementById("boxes").innerHTML = boxes.map(b =>
   '<div class="card box'+(b.soldout?' out':'')+'">'+img(b)+'<div class="info"><h3>'+b.name+'</h3><p class="d">'+b.d+'</p>'+priceHtml(b)+(b.scent ? scentSelect(b) : '')+btnHtml(b)+'</div></div>').join("");
-
 document.getElementById("products").innerHTML = products.map(p =>
   '<div class="card'+(p.soldout?' out':'')+'">'+img(p)+'<h3>'+p.name+'</h3><p class="d">'+p.d+'</p>'+priceHtml(p)+
-  (p.scent ? scentSelect(p) : '')+
-  btnHtml(p)+'</div>').join("");
-
-// ظهور ناعم للكروت وهي بتنزل سكرول
+  (p.scent ? scentSelect(p) : '')+btnHtml(p)+'</div>').join("");
 (function(){
   if(!("IntersectionObserver" in window) || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08});
   document.querySelectorAll(".card").forEach(c => { c.classList.add("rv"); io.observe(c); });
 })();
-
-// الضغط على الصورة يكبرها
-document.addEventListener("click", e => {
-  const t = e.target;
-  if(t.matches && t.matches(".img img")){
-    document.getElementById("lbImg").src = t.src;
-    document.getElementById("lb").classList.add("on");
-  }
-});
+document.addEventListener("click", e => { const t = e.target; if(t.matches && t.matches(".img img")){ document.getElementById("lbImg").src = t.src; document.getElementById("lb").classList.add("on"); } });
 function closeLb(){ document.getElementById("lb").classList.remove("on"); }
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeLb(); });
-
-// رسالة اتضاف للسلة + حركة زرار السلة
 let toastT;
-function toast(m){
-  const t = document.getElementById("toast");
-  t.textContent = m; t.classList.add("on");
-  clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove("on"), 1500);
-}
-function bump(){
-  const b = document.getElementById("barBtn");
-  b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
-}
-
-// أسعار الشحن: المحافظات اللي ملهاش مناطق (سعر واحد للمحافظة)
+function toast(m){ const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1500); }
+function bump(){ const b = document.getElementById("barBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
 const FEES = {"الإسكندرية":100,"القليوبية":100,"المنوفية":100,"الغربية":100,"الدقهلية":100,"كفر الشيخ":100,"دمياط":100,"بورسعيد":100,"الإسماعيلية":100,"السويس":100,"الشرقية":100,"البحيرة":100,"مرسى مطروح":100,"الفيوم":100,"بني سويف":100,"المنيا":100,"أسيوط":100,"سوهاج":100,"قنا":100,"الأقصر":125,"أسوان":125,"الوادي الجديد":125,"الغردقة":125,"السخنة":130,"سيناء":130};
-// القاهرة والجيزة: كل منطقة وسعرها (لتغيير سعر منطقة انقلها من قايمة لقايمة)
 const AREAS = {
   "القاهرة": {"75": ["وسط البلد","مدينة نصر","مصر الجديده","المطرية","عين شمس","حدائق القبه","منشية الصدر","العباسية","الضاهر","باب الشعرية","الزاوية الحمراء","العتبة","رمسيس","شبرا مصر","التحرير","السيدة زينب","الملك الصالح","مصر القديمه","دار السلام","الفسطاط","المعادي","المقطم","منشية ناصر","المنيل","جاردن سيتي","الموسكي","كوبري القبه","البساتين","حدائق المعادي","ثكنات المعادي","زهراء المعادي","المعادي الجديده","صقر قريش","الاتوستراد","المعراج","الهضبة الوسطى","زهراء مدينه نصر","شيراتون","النزهة الجديدة","القلعه","الحلمية الجديدة","الفجاله","القصر العيني","الشرابية","الزيتون","حلمية الزيتون","الاميرية","الدمرداش","جسر السويس","الدراسة","باب اللوق","بولاق ابو العلا","السيدة عائشة","كوتسيكا","دائري المعادي"],
     "90": ["حلوان","حدائق حلوان","وادي حوف","١٥ مايو","طره","التجمع الثالث","التجمع الخامس","التجمع السادس","التجمع الاول","الرحاب","مدينتي","بدر","الشروق","المستقبل","العبور","العبور الجديدة","السلام","عزبة النخل","المرج","المرج الجديدة","الخصوص","القلج","الجبل الاصفر","شبرا الخيمة","باسوس","بلقيس","التبين","كفر العلو","المعصره","جاردينيا سيتي"]},
@@ -195,97 +171,20 @@ document.getElementById("gov").innerHTML = '<option value="">اختار المح
 function areaFees(g){ const o = {}; for(const f in AREAS[g]) AREAS[g][f].forEach(n => { o[n] = +f; }); return o; }
 let chosenArea = "";
 const norm = t => t.replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).trim();
-function govChange(){
-  const g = document.getElementById("gov").value, a = document.getElementById("areaSearch"), l = document.getElementById("areaList");
-  chosenArea = ""; a.value = ""; l.innerHTML = ""; l.style.display = "none";
-  a.style.display = AREAS[g] ? "block" : "none";
-  renderTotal();
-}
-function findAreas(){
-  const g = document.getElementById("gov").value, q = norm(document.getElementById("areaSearch").value), l = document.getElementById("areaList");
-  chosenArea = ""; renderTotal();
-  const all = Object.keys(areaFees(g)).sort((x,y)=>x.localeCompare(y,"ar"));
-  const hits = q ? all.filter(n => norm(n).includes(q)) : all;
-  l.innerHTML = hits.length ? hits.map(n => '<div onclick="pickArea(this.textContent)">'+n+'</div>').join("") : '<div class="none">مفيش منطقة بالاسم ده، جرب كلمة تانية أو كلمنا على واتساب</div>';
-  l.style.display = "block";
-}
-function openAreas(){
-  if(chosenArea) document.getElementById("areaSearch").value = "";
-  findAreas();
-}
-function pickArea(n){
-  chosenArea = n;
-  document.getElementById("areaSearch").value = n;
-  document.getElementById("areaList").style.display = "none";
-  document.getElementById("areaSearch").blur();
-  renderTotal();
-}
-function shipFee(){
-  const g = document.getElementById("gov").value;
-  if(!g) return null;
-  if(AREAS[g]){ return chosenArea ? areaFees(g)[chosenArea] : null; }
-  return FEES[g];
-}
-function renderTotal(){
-  const f = shipFee(), g = document.getElementById("gov").value;
-  document.getElementById("total").innerHTML =
-    '<div>المنتجات: '+sum()+' جنيه</div>'+
-    '<div>'+(f===null ? 'الشحن: '+(g ? 'اختار المنطقة' : 'اختار المحافظة') : 'الشحن: '+f+' جنيه')+'</div>'+
-    '<div>'+(f===null ? 'الإجمالي: '+sum()+' جنيه + الشحن' : 'الإجمالي: '+(sum()+f)+' جنيه')+'</div>';
-}
-
-function add(id){
-  const item = [...boxes,...products].find(x=>x.id===id);
-  if(!item || item.soldout) return;
-  let key = id, label = item.name;
-  if(item.scent){
-    const s = document.getElementById("s_"+id).value;
-    if(!s){ alert("اختار رائحة المخمرية الأول"); return; }
-    key = id+"|"+s;
-    label = boxes.includes(item) ? item.name+" (مخمرية: "+s+")" : item.name+" ("+s+")";
-  }
-  if(!cart[key]) cart[key] = {name:label,price:item.price,qty:0};
-  cart[key].qty++;
-  refresh();
-  toast("اتضاف للسلة ✓");
-  bump();
-}
+function govChange(){ const g = document.getElementById("gov").value, a = document.getElementById("areaSearch"), l = document.getElementById("areaList"); chosenArea = ""; a.value = ""; l.innerHTML = ""; l.style.display = "none"; a.style.display = AREAS[g] ? "block" : "none"; renderTotal(); }
+function findAreas(){ const g = document.getElementById("gov").value, q = norm(document.getElementById("areaSearch").value), l = document.getElementById("areaList"); chosenArea = ""; renderTotal(); const all = Object.keys(areaFees(g)).sort((x,y)=>x.localeCompare(y,"ar")); const hits = q ? all.filter(n => norm(n).includes(q)) : all; l.innerHTML = hits.length ? hits.map(n => '<div onclick="pickArea(this.textContent)">'+n+'</div>').join("") : '<div class="none">مفيش منطقة بالاسم ده، جرب كلمة تانية أو كلمنا على واتساب</div>'; l.style.display = "block"; }
+function openAreas(){ if(chosenArea) document.getElementById("areaSearch").value = ""; findAreas(); }
+function pickArea(n){ chosenArea = n; document.getElementById("areaSearch").value = n; document.getElementById("areaList").style.display = "none"; document.getElementById("areaSearch").blur(); renderTotal(); }
+function shipFee(){ const g = document.getElementById("gov").value; if(!g) return null; if(AREAS[g]){ return chosenArea ? areaFees(g)[chosenArea] : null; } return FEES[g]; }
+function renderTotal(){ const f = shipFee(), g = document.getElementById("gov").value; document.getElementById("total").innerHTML = '<div>المنتجات: '+sum()+' جنيه</div>'+'<div>'+(f===null ? 'الشحن: '+(g ? 'اختار المنطقة' : 'اختار المحافظة') : 'الشحن: '+f+' جنيه')+'</div>'+'<div>'+(f===null ? 'الإجمالي: '+sum()+' جنيه + الشحن' : 'الإجمالي: '+(sum()+f)+' جنيه')+'</div>'; }
+function add(id){ const item = [...boxes,...products].find(x=>x.id===id); if(!item || item.soldout) return; let key = id, label = item.name; if(item.scent){ const s = document.getElementById("s_"+id).value; if(!s){ alert("اختار رائحة المخمرية الأول"); return; } key = id+"|"+s; label = boxes.includes(item) ? item.name+" (مخمرية: "+s+")" : item.name+" ("+s+")"; } if(!cart[key]) cart[key] = {name:label,price:item.price,qty:0}; cart[key].qty++; refresh(); toast("اتضاف للسلة ✓"); bump(); }
 function change(key,d){ cart[key].qty += d; if(cart[key].qty<=0) delete cart[key]; refresh(); }
 function sum(){ return Object.values(cart).reduce((a,i)=>a+i.price*i.qty,0); }
 function count(){ return Object.values(cart).reduce((a,i)=>a+i.qty,0); }
-
-function refresh(){
-  const bar = document.getElementById("bar");
-  bar.style.display = count() ? "block" : "none";
-  document.body.classList.toggle("hasbar", count() > 0);
-  document.getElementById("barBtn").textContent = "السلة ("+count()+") - "+sum()+" جنيه + الشحن";
-  document.getElementById("items").innerHTML = Object.entries(cart).map(([k,i]) =>
-    '<div class="row"><span>'+i.name+'<br><small>'+i.price*i.qty+' جنيه</small></span><span class="qty"><button onclick="change(\''+k.replace(/'/g,"\\'")+'\',-1)">-</button>'+i.qty+'<button onclick="change(\''+k.replace(/'/g,"\\'")+'\',1)">+</button></span></div>').join("");
-  renderTotal();
-  if(!count()) closeCart();
-}
+function refresh(){ const bar = document.getElementById("bar"); bar.style.display = count() ? "block" : "none"; document.body.classList.toggle("hasbar", count() > 0); document.getElementById("barBtn").textContent = "السلة ("+count()+") - "+sum()+" جنيه + الشحن"; document.getElementById("items").innerHTML = Object.entries(cart).map(([k,i]) => '<div class="row"><span>'+i.name+'<br><small>'+i.price*i.qty+' جنيه</small></span><span class="qty"><button onclick="change(\''+k.replace(/'/g,"\\'")+'\',-1)">-</button>'+i.qty+'<button onclick="change(\''+k.replace(/'/g,"\\'")+'\',1)">+</button></span></div>').join(""); renderTotal(); if(!count()) closeCart(); }
 function openCart(){ document.getElementById("sheet").classList.add("on"); }
 function closeCart(){ document.getElementById("sheet").classList.remove("on"); }
-
-function send(){
-  if(!count()) return;
-  const n = document.getElementById("name").value.trim();
-  const p = document.getElementById("phone").value.trim();
-  const a = document.getElementById("addr").value.trim();
-  const f = shipFee();
-  if(f === null){ alert("اختار المحافظة والمنطقة الأول"); return; }
-  const g = document.getElementById("gov").value;
-  const ar = AREAS[g] ? " - "+chosenArea : "";
-  let t = "أهلاً نادين بيوتي، عاوز أطلب:\n";
-  Object.values(cart).forEach(i => { t += "- "+i.name+" × "+i.qty+" = "+i.price*i.qty+" جنيه\n"; });
-  t += "\nالمنتجات: "+sum()+" جنيه\n";
-  t += "الشحن ("+g+ar+"): "+f+" جنيه\n";
-  t += "الإجمالي: "+(sum()+f)+" جنيه\n";
-  if(n) t += "الاسم: "+n+"\n";
-  if(p) t += "الموبايل: "+p+"\n";
-  if(a) t += "العنوان: "+a+"\n";
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank");
-}
+function send(){ if(!count()) return; const n = document.getElementById("name").value.trim(), p = document.getElementById("phone").value.trim(), a = document.getElementById("addr").value.trim(), f = shipFee(); if(f === null){ alert("اختار المحافظة والمنطقة الأول"); return; } const g = document.getElementById("gov").value, ar = AREAS[g] ? " - "+chosenArea : ""; let t = "أهلاً نادين بيوتي، عاوز أطلب:\n"; Object.values(cart).forEach(i => { t += "- "+i.name+" × "+i.qty+" = "+i.price*i.qty+" جنيه\n"; }); t += "\nالمنتجات: "+sum()+" جنيه\n"; t += "الشحن ("+g+ar+"): "+f+" جنيه\n"; t += "الإجمالي: "+(sum()+f)+" جنيه\n"; if(n) t += "الاسم: "+n+"\n"; if(p) t += "الموبايل: "+p+"\n"; if(a) t += "العنوان: "+a+"\n"; window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank"); }
 </script>
 </body>
 </html>
