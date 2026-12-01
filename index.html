@@ -89,7 +89,7 @@ const WA = "201025611482";
 const scents = ["Vanilla","J'adore","Good Girl","Crazy Love","Bleu Chanel","Gucci","Scandal"];
 // لإضافة منتج أو بوكس جديد: أضف سطر في القايمة، وللصورة اكتب اسم الملف في img
 const boxes = [
-  {id:"b1",name:"البوكس العادي",price:1100,old:1570,badge:"خصم 30%",d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
+  {id:"b1",name:"البوكس العادي",price:1570,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
   {id:"b2",name:"برو بوكس",price:1970,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست",img:"box2.jpg"},
   {id:"b3",name:"هيرو بوكس",price:2570,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست، بودي سكراب",img:"box3.jpg"}
 ];
@@ -104,7 +104,7 @@ const products = [
   {id:"p8",name:"بودي سكراب",price:600,d:"تقشير ونعومة للجسم",img:"scrub.jpg.jpg"}
 ];
 let cart = {};
-const priceHtml = p => p.old ? '<div class="price">'+p.price+' جنيه <span class="old">'+p.old+' جنيه</span></div><div class="sale">عرض بلاك فراي داي لفترة محدودة</div>' : '<div class="price">'+p.price+' جنيه</div>';
+const priceHtml = p => '<div class="price">'+p.price+' جنيه'+(p.old ? ' <span class="old">'+p.old+' جنيه</span>' : '')+'</div>';
 const btnHtml = p => p.soldout ? '<button disabled>سولد أوت</button>' : '<button onclick="add(\''+p.id+'\')">أضف للسلة</button>';
 const scentSelect = p => '<select id="s_'+p.id+'">'+(p.ask ? '<option value="" disabled selected>اختار رائحة المخمرية</option>' : '')+scents.map(s=>'<option>'+s+'</option>').join("")+'</select>';
 const img = p => '<div class="img">' + (p.soldout ? '<span class="badge out">سولد أوت</span>' : p.badge ? '<span class="badge">'+p.badge+'</span>' : '') + (p.img ? '<img src="'+p.img+'" alt="'+p.name+'">' : 'صورة المنتج') + '</div>';
