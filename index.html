@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نادين بيوتي</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WEVZV51EE5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag("js", new Date());
+gtag("config", "G-WEVZV51EE5");
+</script>
 <style>
 :root{--bg:#f6f3ec;--card:#fff;--ink:#1b2b22;--mut:#6b776f;--g:#1f4d3a;--gold:#c9a24b;--line:#e4dfd2;--pat:.07;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -116,6 +123,9 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 <script>
 const WA = "201025611482";
 document.getElementById("wafab").href = "https://wa.me/"+WA+"?text="+encodeURIComponent("أهلاً نادين بيوتي، عندي استفسار");
+// تتبع الأحداث في Google Analytics (لا يوقف الموقع لو التتبع اتحجب)
+function track(n, p){ try{ gtag("event", n, p || {}); }catch(e){} }
+document.getElementById("wafab").addEventListener("click", () => track("whatsapp_chat"));
 const scents = ["Vanilla","J'adore","Good Girl","Crazy Love","Bleu Chanel","Gucci","Scandal"];
 const boxes = [
   {id:"b1",name:"البوكس العادي",price:1570,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
@@ -172,14 +182,14 @@ function openAreas(){ if(chosenArea) document.getElementById("areaSearch").value
 function pickArea(n){ chosenArea = n; document.getElementById("areaSearch").value = n; document.getElementById("areaList").style.display = "none"; document.getElementById("areaSearch").blur(); renderTotal(); }
 function shipFee(){ const g = document.getElementById("gov").value; if(!g) return null; if(AREAS[g]){ return chosenArea ? areaFees(g)[chosenArea] : null; } return FEES[g]; }
 function renderTotal(){ const f = shipFee(), g = document.getElementById("gov").value; document.getElementById("total").innerHTML = '<div>المنتجات: '+sum()+' جنيه</div>'+'<div>'+(f===null ? 'الشحن: '+(g ? 'اختار المنطقة' : 'اختار المحافظة') : 'الشحن: '+f+' جنيه')+'</div>'+'<div>'+(f===null ? 'الإجمالي: '+sum()+' جنيه + الشحن' : 'الإجمالي: '+(sum()+f)+' جنيه')+'</div>'; }
-function add(id){ const item = [...boxes,...products].find(x=>x.id===id); if(!item || item.soldout) return; let key = id, label = item.name; if(item.scent){ const s = document.getElementById("s_"+id).value; if(!s){ alert("اختار رائحة المخمرية الأول"); return; } key = id+"|"+s; label = boxes.includes(item) ? item.name+" (مخمرية: "+s+")" : item.name+" ("+s+")"; } if(!cart[key]) cart[key] = {name:label,price:item.price,qty:0}; cart[key].qty++; refresh(); toast("اتضاف للسلة ✓"); bump(); }
+function add(id){ const item = [...boxes,...products].find(x=>x.id===id); if(!item || item.soldout) return; let key = id, label = item.name; if(item.scent){ const s = document.getElementById("s_"+id).value; if(!s){ alert("اختار رائحة المخمرية الأول"); return; } key = id+"|"+s; label = boxes.includes(item) ? item.name+" (مخمرية: "+s+")" : item.name+" ("+s+")"; } if(!cart[key]) cart[key] = {name:label,price:item.price,qty:0}; cart[key].qty++; track("add_to_cart", {currency:"EGP", value:item.price, items:[{item_id:item.id, item_name:item.name, price:item.price, quantity:1}]}); refresh(); toast("اتضاف للسلة ✓"); bump(); }
 function change(key,d){ cart[key].qty += d; if(cart[key].qty<=0) delete cart[key]; refresh(); }
 function sum(){ return Object.values(cart).reduce((a,i)=>a+i.price*i.qty,0); }
 function count(){ return Object.values(cart).reduce((a,i)=>a+i.qty,0); }
 function refresh(){ const bar = document.getElementById("bar"); bar.style.display = count() ? "block" : "none"; document.body.classList.toggle("hasbar", count() > 0); document.getElementById("barBtn").textContent = "السلة ("+count()+") - "+sum()+" جنيه + الشحن"; document.getElementById("items").innerHTML = Object.entries(cart).map(([k,i]) => '<div class="row"><span>'+i.name+'<br><small>'+i.price*i.qty+' جنيه</small></span><span class="qty"><button onclick="change(\''+k.replace(/'/g,"\\'")+'\',-1)">-</button>'+i.qty+'<button onclick="change(\''+k.replace(/'/g,"\\'")+'\',1)">+</button></span></div>').join(""); renderTotal(); if(!count()) closeCart(); }
-function openCart(){ document.getElementById("sheet").classList.add("on"); }
+function openCart(){ document.getElementById("sheet").classList.add("on"); track("view_cart", {currency:"EGP", value:sum()}); }
 function closeCart(){ document.getElementById("sheet").classList.remove("on"); }
-function send(){ if(!count()) return; const n = document.getElementById("name").value.trim(), p = document.getElementById("phone").value.trim(), a = document.getElementById("addr").value.trim(), f = shipFee(); if(f === null){ alert("اختار المحافظة والمنطقة الأول"); return; } const g = document.getElementById("gov").value, ar = AREAS[g] ? " - "+chosenArea : ""; let t = "أهلاً نادين بيوتي، عاوز أطلب:\n"; Object.values(cart).forEach(i => { t += "- "+i.name+" × "+i.qty+" = "+i.price*i.qty+" جنيه\n"; }); t += "\nالمنتجات: "+sum()+" جنيه\n"; t += "الشحن ("+g+ar+"): "+f+" جنيه\n"; t += "الإجمالي: "+(sum()+f)+" جنيه\n"; if(n) t += "الاسم: "+n+"\n"; if(p) t += "الموبايل: "+p+"\n"; if(a) t += "العنوان: "+a+"\n"; window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank"); }
+function send(){ if(!count()) return; const n = document.getElementById("name").value.trim(), p = document.getElementById("phone").value.trim(), a = document.getElementById("addr").value.trim(), f = shipFee(); if(f === null){ alert("اختار المحافظة والمنطقة الأول"); return; } const g = document.getElementById("gov").value, ar = AREAS[g] ? " - "+chosenArea : ""; let t = "أهلاً نادين بيوتي، عاوز أطلب:\n"; Object.values(cart).forEach(i => { t += "- "+i.name+" × "+i.qty+" = "+i.price*i.qty+" جنيه\n"; }); t += "\nالمنتجات: "+sum()+" جنيه\n"; t += "الشحن ("+g+ar+"): "+f+" جنيه\n"; t += "الإجمالي: "+(sum()+f)+" جنيه\n"; if(n) t += "الاسم: "+n+"\n"; if(p) t += "الموبايل: "+p+"\n"; if(a) t += "العنوان: "+a+"\n"; track("whatsapp_order", {currency:"EGP", value:sum()+f, shipping:f, governorate:g, area:chosenArea}); window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank"); }
 </script>
 </body>
 </html>
