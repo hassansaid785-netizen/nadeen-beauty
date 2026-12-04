@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نادين بيوتي</title>
+<meta name="description" content="نادين بيوتي - منتجات عناية بالشعر والجسم. علامة فلسطينية بروح مصرية. اطلب دلوقتي على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="نادين بيوتي">
+<meta property="og:title" content="نادين بيوتي | Nadeen Beauty">
+<meta property="og:description" content="عناية بالشعر والجسم بمكونات طبيعية. علامة فلسطينية بروح مصرية. اطلب دلوقتي على واتساب.">
+<meta property="og:url" content="https://nadeen-beauty.nadeenbeautycom.workers.dev/">
+<meta property="og:image" content="https://nadeen-beauty.nadeenbeautycom.workers.dev/logo2.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WEVZV51EE5"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -36,8 +45,7 @@ h2{font-size:20px;margin:26px 16px 12px;color:var(--g)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column}
 .img{position:relative;aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,#e9e0c8,#c9a24b55);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut);margin-bottom:10px;overflow:hidden}
-.img img{width:100%;height:100%;object-fit:cover}
-.card h3{margin:0 0 4px;font-size:15px}
+.img img{width:100%;height:100%;object-fit:cover}.card h3{margin:0 0 4px;font-size:15px}
 .card .d{font-size:12px;color:var(--mut);margin:0 0 8px;min-height:30px}
 .price{font-weight:bold;color:var(--g);margin-bottom:8px}
 .old{color:var(--mut);text-decoration:line-through;font-size:13px;font-weight:normal;margin-right:6px}
@@ -66,13 +74,20 @@ button{border:0;border-radius:12px;padding:11px;font:inherit;font-weight:bold;cu
 .alist div{padding:11px 12px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
 .alist div:last-child{border-bottom:0}
 .alist .none{color:var(--mut);cursor:default;font-size:13px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 16px 4px}
+.trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:bold;color:var(--g)}
+.hint{font-size:12px;color:var(--mut);margin:-2px 0 10px}
+.foot{margin:28px 16px 0;padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
+.foot h3{margin:0 0 8px;font-size:17px;color:var(--g)}
+.foot p{margin:0 0 8px;font-size:13.5px;line-height:1.8;color:var(--ink)}
+.foot .meta{font-size:12.5px;color:var(--mut)}
+.foot a{color:var(--g);font-weight:bold}
 .wafab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 18px #0003;z-index:4}
 body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--g);color:#fff;font-weight:bold;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:6;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .bump{animation:bump .35s ease}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
-.img img{cursor:zoom-in}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}.img img{cursor:zoom-in}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;z-index:20}
 .lb.on{display:flex}
 .lb img{max-width:94%;max-height:86%;border-radius:12px}
@@ -92,6 +107,11 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   </div>
 </section>
 </div>
+<div class="trust">
+  <span>🚚 توصيل من 3 إلى 7 أيام عمل</span>
+  <span>💵 كاش عند الاستلام</span>
+  <span>📲 إنستا باي / فودافون كاش</span>
+</div>
 <div class="note">الشحن بيتحدد حسب المحافظة والمناطق المتطرفة</div>
 
 <h2 class="sec" id="boxesTitle">البوكسات</h2>
@@ -99,6 +119,14 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 <h2 class="sec" id="productsTitle">المنتجات</h2>
 <div class="grid" id="products"></div>
+
+<footer class="foot">
+  <h3>من نحن</h3>
+  <p>نادين بيوتي علامة فلسطينية بروح مصرية. بنقدم منتجات عناية بالشعر والجسم بمكونات طبيعية وعطور بتفضل معاك طول اليوم، من الشامبو والبلسم للزيت والسيروم والهير ماسك والبودي سكراب.</p>
+  <p class="meta">🚚 التوصيل من 3 إلى 7 أيام عمل<br>💵 الدفع: كاش عند الاستلام أو تحويل إنستا باي أو فودافون كاش</p>
+  <p class="meta"><a href="https://wa.me/201025611482" target="_blank" rel="noopener">تواصل معنا على واتساب</a></p>
+  <p class="meta">© نادين بيوتي</p>
+</footer>
 
 <div class="bar" id="bar"><button onclick="openCart()" id="barBtn"></button></div>
 
@@ -109,9 +137,16 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   <input id="areaSearch" placeholder="اختار منطقتك أو اكتب اسمها للبحث" onfocus="openAreas()" oninput="findAreas()" autocomplete="off" style="display:none">
   <div class="alist" id="areaList"></div>
   <div class="total" id="total"></div>
-  <input id="name" placeholder="الاسم">
-  <input id="phone" placeholder="رقم الموبايل" inputmode="tel">
-  <textarea id="addr" rows="2" placeholder="العنوان بالتفصيل"></textarea>
+  <input id="name" placeholder="الاسم بالكامل" autocomplete="name">
+  <input id="phone" placeholder="رقم الموبايل (11 رقم)" inputmode="tel" autocomplete="tel">
+  <textarea id="addr" rows="2" placeholder="العنوان بالتفصيل (الشارع ورقم العمارة والدور)" autocomplete="street-address"></textarea>
+  <select id="pay" onchange="payChange()">
+    <option value="">اختار طريقة الدفع</option>
+    <option>كاش عند الاستلام</option>
+    <option>تحويل إنستا باي</option>
+    <option>تحويل فودافون كاش</option>
+  </select>
+  <div class="hint" id="payHint"></div>
   <button class="wa" onclick="send()">ابعت الطلب على واتساب</button>
   <button class="x" onclick="closeCart()">رجوع للتسوق</button>
 </div></div>
@@ -126,18 +161,18 @@ document.getElementById("wafab").href = "https://wa.me/"+WA+"?text="+encodeURICo
 // تتبع الأحداث في Google Analytics (لا يوقف الموقع لو التتبع اتحجب)
 function track(n, p){ try{ gtag("event", n, p || {}); }catch(e){} }
 document.getElementById("wafab").addEventListener("click", () => track("whatsapp_chat"));
-const scents = ["Vanilla","J'adore","Good Girl","Crazy Love","Bleu Chanel","Gucci","Scandal"];
-const boxes = [
+const scents = ["Vanilla","J'adore","Good Girl","Crazy Love","Bleu Chanel","Gucci","Scandal"];const boxes = [
   {id:"b1",name:"البوكس العادي",price:1570,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
-  {id:"b2",name:"برو بوكس",price:1970,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست",img:"box2.jpg"},
-  {id:"b3",name:"هيرو بوكس",price:2570,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست، بودي سكراب",img:"box3.jpg"}
+  {id:"b2",name:"برو بوكس",price:1970,soldout:true,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست",img:"box2.jpg"},
+  {id:"b3",name:"هيرو بوكس",price:2570,soldout:true,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست، بودي سكراب",img:"box3.jpg"},
+  {id:"b4",name:"ميديام بوكس",price:2170,d:"شامبو، بلسم، هير ماسك، زيت، سيروم، مخمرية، بودي سكراب",img:"box4.jpg"}
 ];
 const products = [
   {id:"p1",name:"شامبو",price:200,d:"لتنظيف لطيف للشعر",img:"shampoo.jpg.jpeg"},
   {id:"p2",name:"بلسم",price:200,d:"ترطيب ونعومة",img:"conditioner.jpg.jpeg"},
   {id:"p3",name:"زيت شعر",price:300,d:"تغذية ولمعان وتكثيف",img:"oil.jpg.jpeg"},
   {id:"p4",name:"سيروم شعر",price:280,d:"لمعان أكتر وتقليل هيشان الشعر",img:"serum.jpg.jpeg"},
-  {id:"p5",name:"مخمرية",price:190,d:"٧ عطور مختلفة لرائحة جسم أفضل",img:"mukhammariya.jpg.jpeg",scent:true},
+  {id:"p5",name:"مخمرية",price:190,ask:true,d:"٧ عطور مختلفة لرائحة جسم أفضل",img:"mukhammariya.jpg.jpeg",scent:true},
   {id:"p6",name:"هير ماسك",price:400,d:"عناية مكثفة",img:"mask.jpg.jpeg"},
   {id:"p7",name:"هير ميست",price:400,soldout:true,d:"رائحة تدوم طوال اليوم",img:"mist.jpg.jpeg"},
   {id:"p8",name:"بودي سكراب",price:600,d:"تقشير ونعومة للجسم",img:"scrub.jpg.jpg"}
@@ -166,7 +201,7 @@ function toast(m){ const t = document.getElementById("toast"); t.textContent = m
 function bump(){ const b = document.getElementById("barBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
 const FEES = {"الإسكندرية":100,"القليوبية":100,"المنوفية":100,"الغربية":100,"الدقهلية":100,"كفر الشيخ":100,"دمياط":100,"بورسعيد":100,"الإسماعيلية":100,"السويس":100,"الشرقية":100,"البحيرة":100,"مرسى مطروح":100,"الفيوم":100,"بني سويف":100,"المنيا":100,"أسيوط":100,"سوهاج":100,"قنا":100,"الأقصر":125,"أسوان":125,"الوادي الجديد":125,"الغردقة":125,"السخنة":130,"سيناء":130};
 const AREAS = {
-  "القاهرة": {"75": ["وسط البلد","مدينة نصر","مصر الجديده","المطرية","عين شمس","حدائق القبه","منشية الصدر","العباسية","الضاهر","باب الشعرية","الزاوية الحمراء","العتبة","رمسيس","شبرا مصر","التحرير","السيدة زينب","الملك الصالح","مصر القديمه","دار السلام","الفسطاط","المعادي","المقطم","منشية ناصر","المنيل","جاردن سيتي","الموسكي","كوبري القبه","البساتين","حدائق المعادي","ثكنات المعادي","زهراء المعادي","المعادي الجديده","صقر قريش","الاتوستراد","المعراج","الهضبة الوسطى","زهراء مدينه نصر","شيراتون","النزهة الجديدة","القلعه","الحلمية الجديدة","الفجاله","القصر العيني","الشرابية","الزيتون","حلمية الزيتون","الاميرية","الدمرداش","جسر السويس","الدراسة","باب اللوق","بولاق ابو العلا","السيدة عائشة","كوتسيكا","دائري المعادي"],
+  "القاهرة": {"75": ["وسط البلد","مدينة نصر","مصر الجديده","المطرية","عين شمس","حدائق القبه","منشية الصدر","العباسية","الضاهر","باب الشعرية","الزاوية الحمراء","العتبة","رمسيس","شبرا مصر","التحرير","السيدة زينب","الملك الصالح","مصر القديمه","دار السلام","الفسطاط","المعادي","المقطم","منشيةناصر","المنيل","جاردن سيتي","الموسكي","كوبري القبه","البساتين","حدائق المعادي","ثكنات المعادي","زهراء المعادي","المعادي الجديده","صقر قريش","الاتوستراد","المعراج","الهضبة الوسطى","زهراء مدينه نصر","شيراتون","النزهة الجديدة","القلعه","الحلمية الجديدة","الفجاله","القصر العيني","الشرابية","الزيتون","حلمية الزيتون","الاميرية","الدمرداش","جسر السويس","الدراسة","باب اللوق","بولاق ابو العلا","السيدة عائشة","كوتسيكا","دائري المعادي"],
     "90": ["حلوان","حدائق حلوان","وادي حوف","١٥ مايو","طره","التجمع الثالث","التجمع الخامس","التجمع السادس","التجمع الاول","الرحاب","مدينتي","بدر","الشروق","المستقبل","العبور","العبور الجديدة","السلام","عزبة النخل","المرج","المرج الجديدة","الخصوص","القلج","الجبل الاصفر","شبرا الخيمة","باسوس","بلقيس","التبين","كفر العلو","المعصره","جاردينيا سيتي"]},
   "الجيزة": {"75": ["المهندسين","الدقي","امبابه","الزمالك","فيصل","الهرم","جزيرة محمد","البراجيل","بولاق الدكرور","ارض اللواء","صفط اللبن","زنين","العجوزه","العمرانيه","الكيت كات","جزيرة الدهب","البحر الاعظم"],
     "90": ["٦ اكتوبر","الشيخ زايد","الرماية","حدائق الاهرام","الصحراوي","حدائق اكتوبر","هرم سيتي","طريق الواحات","المنيب","ابو النمرس","منيل شيحة","المنوات","طموه","الحوامدية","البدرشين","اطفيح","الصف","العياط","الوراق","كرداسه","المنصورية","منشأه القناطر","اوسيم","وردان","المناشي","طناش","سقيل","شبرامنت","بشتيل","بني يوسف","برطس","الجلاتمة","كفر حجازي","ام دينار","سقارة","حي الاشجار","الفردوس","دريم","غرب سوميد","الحي المتميز","التوسعات الشمالية","ال ٨٠٠ فدان","دجلة بالمز","دهشور","ابو رواش","القرية الذكية"]}
@@ -182,14 +217,42 @@ function openAreas(){ if(chosenArea) document.getElementById("areaSearch").value
 function pickArea(n){ chosenArea = n; document.getElementById("areaSearch").value = n; document.getElementById("areaList").style.display = "none"; document.getElementById("areaSearch").blur(); renderTotal(); }
 function shipFee(){ const g = document.getElementById("gov").value; if(!g) return null; if(AREAS[g]){ return chosenArea ? areaFees(g)[chosenArea] : null; } return FEES[g]; }
 function renderTotal(){ const f = shipFee(), g = document.getElementById("gov").value; document.getElementById("total").innerHTML = '<div>المنتجات: '+sum()+' جنيه</div>'+'<div>'+(f===null ? 'الشحن: '+(g ? 'اختار المنطقة' : 'اختار المحافظة') : 'الشحن: '+f+' جنيه')+'</div>'+'<div>'+(f===null ? 'الإجمالي: '+sum()+' جنيه + الشحن' : 'الإجمالي: '+(sum()+f)+' جنيه')+'</div>'; }
-function add(id){ const item = [...boxes,...products].find(x=>x.id===id); if(!item || item.soldout) return; let key = id, label = item.name; if(item.scent){ const s = document.getElementById("s_"+id).value; if(!s){ alert("اختار رائحة المخمرية الأول"); return; } key = id+"|"+s; label = boxes.includes(item) ? item.name+" (مخمرية: "+s+")" : item.name+" ("+s+")"; } if(!cart[key]) cart[key] = {name:label,price:item.price,qty:0}; cart[key].qty++; track("add_to_cart", {currency:"EGP", value:item.price, items:[{item_id:item.id, item_name:item.name, price:item.price, quantity:1}]}); refresh(); toast("اتضاف للسلة ✓"); bump(); }
+function add(id){ const item = [...boxes,...products].find(x=>x.id===id); if(!item || item.soldout) return; let key = id, label = item.name; if(item.scent){ const s = document.getElementById("s_"+id).value; if(!s){ alert("اختار رائحة المخمرية الأول"); return; } key = id+"|"+s; label = boxes.includes(item) ? item.name+" (مخمرية: "+s+")" : item.name+"("+s+")"; } if(!cart[key]) cart[key] = {name:label,price:item.price,qty:0}; cart[key].qty++; track("add_to_cart", {currency:"EGP", value:item.price, items:[{item_id:item.id, item_name:item.name, price:item.price, quantity:1}]}); refresh(); toast("اتضاف للسلة ✓"); bump(); }
 function change(key,d){ cart[key].qty += d; if(cart[key].qty<=0) delete cart[key]; refresh(); }
 function sum(){ return Object.values(cart).reduce((a,i)=>a+i.price*i.qty,0); }
 function count(){ return Object.values(cart).reduce((a,i)=>a+i.qty,0); }
 function refresh(){ const bar = document.getElementById("bar"); bar.style.display = count() ? "block" : "none"; document.body.classList.toggle("hasbar", count() > 0); document.getElementById("barBtn").textContent = "السلة ("+count()+") - "+sum()+" جنيه + الشحن"; document.getElementById("items").innerHTML = Object.entries(cart).map(([k,i]) => '<div class="row"><span>'+i.name+'<br><small>'+i.price*i.qty+' جنيه</small></span><span class="qty"><button onclick="change(\''+k.replace(/'/g,"\\'")+'\',-1)">-</button>'+i.qty+'<button onclick="change(\''+k.replace(/'/g,"\\'")+'\',1)">+</button></span></div>').join(""); renderTotal(); if(!count()) closeCart(); }
 function openCart(){ document.getElementById("sheet").classList.add("on"); track("view_cart", {currency:"EGP", value:sum()}); }
 function closeCart(){ document.getElementById("sheet").classList.remove("on"); }
-function send(){ if(!count()) return; const n = document.getElementById("name").value.trim(), p = document.getElementById("phone").value.trim(), a = document.getElementById("addr").value.trim(), f = shipFee(); if(f === null){ alert("اختار المحافظة والمنطقة الأول"); return; } const g = document.getElementById("gov").value, ar = AREAS[g] ? " - "+chosenArea : ""; let t = "أهلاً نادين بيوتي، عاوز أطلب:\n"; Object.values(cart).forEach(i => { t += "- "+i.name+" × "+i.qty+" = "+i.price*i.qty+" جنيه\n"; }); t += "\nالمنتجات: "+sum()+" جنيه\n"; t += "الشحن ("+g+ar+"): "+f+" جنيه\n"; t += "الإجمالي: "+(sum()+f)+" جنيه\n"; if(n) t += "الاسم: "+n+"\n"; if(p) t += "الموبايل: "+p+"\n"; if(a) t += "العنوان: "+a+"\n"; track("whatsapp_order", {currency:"EGP", value:sum()+f, shipping:f, governorate:g, area:chosenArea}); window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank"); }
+function digits(t){ return t.replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0)-1632).replace(/\D/g,""); }
+function need(id, msg){ alert(msg); const e = document.getElementById(id); if(e && e.focus) e.focus(); }
+function payChange(){
+  const v = document.getElementById("pay").value, h = document.getElementById("payHint");
+  h.textContent = v === "كاش عند الاستلام" ? "هتدفع كاش للمندوب عند استلام الأوردر." : v ? "هنبعتلك رقم التحويل على واتساب بعد ما نستلم طلبك." : "";
+}
+function send(){
+  if(!count()) return;
+  const f = shipFee();
+  if(f === null){ alert("اختار المحافظة والمنطقة الأول"); return; }
+  const n = document.getElementById("name").value.trim(), a = document.getElementById("addr").value.trim(), pay = document.getElementById("pay").value;
+  const p = digits(document.getElementById("phone").value).replace(/^(0020|20)(?=1\d{9}$)/, "0");
+  if(n.length < 3){ need("name", "اكتب اسمك بالكامل"); return; }
+  if(!/^01[0125]\d{8}$/.test(p)){ need("phone", "اكتب رقم موبايل صحيح من 11 رقم، بيبدأ بـ 010 أو 011 أو 012 أو 015"); return; }
+  if(a.length < 8){ need("addr", "اكتب العنوان بالتفصيل (الشارع ورقم العمارة والدور)"); return; }
+  if(!pay){ need("pay", "اختار طريقة الدفع"); return; }
+  const g = document.getElementById("gov").value, ar = AREAS[g] ? " - "+chosenArea : "";
+  let t = "أهلاً نادين بيوتي، عاوز أطلب:\n";
+  Object.values(cart).forEach(i => { t += "- "+i.name+" × "+i.qty+" = "+i.price*i.qty+" جنيه\n"; });
+  t += "\nالمنتجات: "+sum()+" جنيه\n";
+  t += "الشحن ("+g+ar+"): "+f+" جنيه\n";
+  t += "الإجمالي: "+(sum()+f)+" جنيه\n";
+  t += "الاسم: "+n+"\n";
+  t += "الموبايل: "+p+"\n";
+  t += "العنوان: "+a+"\n";
+  t += "الدفع: "+pay+"\n";
+  track("whatsapp_order", {currency:"EGP", value:sum()+f, shipping:f, governorate:g, area:chosenArea, payment:pay});
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank");
+}
 </script>
 </body>
 </html>
