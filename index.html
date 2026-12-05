@@ -193,6 +193,7 @@ document.getElementById("wafab").href = "https://wa.me/"+WA+"?text="+encodeURICo
 // تتبع الأحداث في Google Analytics (لا يوقف الموقع لو التتبع اتحجب)
 function track(n, p){ try{ gtag("event", n, p || {}); }catch(e){} }
 document.getElementById("wafab").addEventListener("click", () => track("whatsapp_chat"));
+const soldScents = ["Vanilla"];
 const scents = ["Vanilla","J'adore","Good Girl","Crazy Love","Bleu Chanel","Gucci","Scandal"];const boxes = [
   {id:"b1",name:"البوكس العادي",price:1300,old:1570,sale:true,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
   {id:"b2",name:"برو بوكس",price:1970,soldout:true,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست",img:"box2.jpg"},
@@ -212,7 +213,7 @@ const products = [
 let cart = {};
 const priceHtml = p => '<div class="price">'+p.price+' جنيه'+(p.old ? ' <span class="old">'+p.old+' جنيه</span>' : '')+'</div>'+(p.sale ? '<div class="sale">لفترة محدودة</div>' : '');
 const btnHtml = p => p.soldout ? '<button disabled>سولد أوت</button>' : '<button onclick="add(\''+p.id+'\')">أضف للسلة</button>';
-const scentSelect = p => '<select id="s_'+p.id+'">'+(p.ask ? '<option value="" disabled selected>اختار رائحة المخمرية</option>' : '')+scents.map(s=>'<option>'+s+'</option>').join("")+'</select>';
+const scentSelect = p => '<select id="s_'+p.id+'">'+(p.ask ? '<option value="" disabled selected>اختار رائحة المخمرية</option>' : '')+scents.map((s,i)=>soldScents.includes(s)?'<option disabled>'+s+' (سولد أوت)</option>':'<option'+(!p.ask&&i===scents.findIndex(x=>!soldScents.includes(x))?' selected':'')+'>'+s+'</option>').join("")+'</select>';
 const img = p => '<div class="img">' + (p.soldout ? '<span class="badge out">سولد أوت</span>' : p.badge ? '<span class="badge">'+p.badge+'</span>' : '') + (p.img ? '<img src="'+p.img+'" alt="'+p.name+'">' : 'صورة المنتج') + '</div>';
 
 document.getElementById("boxes").innerHTML = boxes.map(b =>
