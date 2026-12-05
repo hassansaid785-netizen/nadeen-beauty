@@ -13,6 +13,9 @@
 <meta property="og:url" content="https://nadeen-beauty.nadeenbeautycom.workers.dev/">
 <meta property="og:image" content="https://nadeen-beauty.nadeenbeautycom.workers.dev/logo2.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WEVZV51EE5"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -21,15 +24,15 @@ gtag("js", new Date());
 gtag("config", "G-WEVZV51EE5");
 </script>
 <style>
-:root{--bg:#f6f3ec;--card:#fff;--ink:#1b2b22;--mut:#6b776f;--g:#1f4d3a;--gold:#c9a24b;--line:#e4dfd2;--pat:.07;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f6f3ec;--card:#fff;--ink:#1b2b22;--mut:#6b776f;--g:#1f4d3a;--gold:#c9a24b;--line:#e4dfd2;--pat:.035;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans-serif;padding-bottom:90px}
 /* خلفية اللوجو المتكررة */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("logo.png") center top/150px auto repeat;opacity:var(--pat)}
 /* منطقة افتتاحية تستخدم صورة واحدة مدمجة */
 .hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#f7f0e3 0%,#f6f3ec 100%);isolation:isolate;padding-bottom:8px}
-.hero-shell:before{content:"";position:absolute;inset:0;z-index:-1;background:url("logo.png") center 25%/190px auto repeat;opacity:.045;pointer-events:none}
+.hero-shell:before{content:"";position:absolute;inset:0;z-index:-1;background:url("logo.png") center 25%/190px auto repeat;opacity:.03;pointer-events:none}
 .hero{text-align:center;padding:0 4px 14px;margin:0;position:relative;background:transparent}
 .hero-main-image{display:block;width:min(100%,560px);height:auto;object-fit:contain;margin:0 auto;position:relative;z-index:1}
 .cta{display:flex;gap:10px;justify-content:center;max-width:420px;margin:2px auto 12px;position:relative;z-index:2}
@@ -95,12 +98,26 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .wa{background:#25d366;color:#0b2b16;width:100%;padding:14px;font-size:16px}
 .x{background:none;color:var(--mut);width:100%;margin-top:6px}
 @media(max-width:480px){.hero-main-image{width:100%}.hero{padding-left:4px;padding-right:4px}.cta{margin-top:0;padding:0 12px}}
+@media(min-width:820px){
+  .trust,.note,.boxes,.grid,.foot,h2.sec{max-width:1100px;margin-left:auto;margin-right:auto}
+  .boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .box .info button{max-width:280px}
+  .hero-main-image{width:min(100%,620px)}
+  .hero-shell:before{display:block;inset:-12%;background:url("logo2.jpg") center center/cover no-repeat;filter:blur(32px) saturate(1.05);opacity:.45}
+  .sheet{align-items:center;justify-content:center}
+  .panel{max-width:560px;border-radius:20px}
+}
+.note{width:fit-content;max-width:calc(100% - 32px);margin:10px auto 0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--mut);font-weight:bold;text-align:center}
+.card.out button[disabled]{background:#b8b2a5;color:#fff;cursor:not-allowed}
+.tagline{margin:8px auto 10px;max-width:520px;padding:0 12px;font-size:15px;font-weight:bold;color:var(--g);position:relative;z-index:2}
 </style>
 </head>
 <body>
 <div class="hero-shell">
 <section class="hero">
   <img class="hero-main-image" src="logo2.jpg" alt="Nadeen Beauty - منتجات نادين بيوتي" onerror="this.style.display='none'">
+  <p class="tagline">روتين عناية كامل بالشعر والجسم، بمكونات طبيعية</p>
   <div class="cta">
     <a class="b1" href="#boxesTitle">تصفح البوكسات</a>
     <a class="b2" href="#productsTitle">تصفح المنتجات</a>
@@ -125,6 +142,7 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   <p>نادين بيوتي علامة فلسطينية بروح مصرية. بنقدم منتجات عناية بالشعر والجسم بمكونات طبيعية وعطور بتفضل معاك طول اليوم، من الشامبو والبلسم للزيت والسيروم والهير ماسك والبودي سكراب.</p>
   <p class="meta">🚚 التوصيل من 3 إلى 7 أيام عمل<br>💵 الدفع: كاش عند الاستلام أو تحويل إنستا باي أو فودافون كاش</p>
   <p class="meta"><a href="https://wa.me/201025611482" target="_blank" rel="noopener">تواصل معنا على واتساب</a></p>
+  <p class="meta"><a href="https://www.instagram.com/nadeen_products" target="_blank" rel="noopener">تابعنا على إنستجرام @nadeen_products</a></p>
   <p class="meta">© نادين بيوتي</p>
 </footer>
 
