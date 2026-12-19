@@ -60,8 +60,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hero-shell:before{content:"";position:absolute;inset:0;z-index:-1;background:url("logo.png") center 25%/190px auto repeat;opacity:.03;pointer-events:none}
 .hero{text-align:center;padding:0 4px 14px;margin:0;position:relative;background:transparent}
 .hero-main-image{display:block;width:min(100%,560px);height:auto;object-fit:contain;margin:0 auto;position:relative;z-index:1}
-.hero-media{position:relative;width:min(100%,560px);margin:0 auto;line-height:0}
-.hero-media .hero-main-image{width:100%}
 .cta{display:flex;gap:10px;justify-content:center;max-width:420px;margin:2px auto 12px;position:relative;z-index:2}
 .cta a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:bold;font-size:15px;text-decoration:none;border:2px solid var(--g)}
 .cta .b1{background:var(--g);color:#fff}
@@ -136,7 +134,6 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .grid{grid-template-columns:repeat(4,1fr);gap:16px}
   .box .info button{max-width:280px}
   .hero-main-image{width:min(100%,620px)}
-  .hero-media{width:min(100%,620px)}
   .hero-shell:before{display:block;inset:-12%;background:url("logo2.jpg") center center/cover no-repeat;filter:blur(32px) saturate(1.05);opacity:.45}
   .sheet{align-items:center;justify-content:center}
   .panel{max-width:560px;border-radius:20px}
@@ -145,10 +142,11 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .card.out button[disabled]{background:#b8b2a5;color:#fff;cursor:not-allowed}
 .tagline{margin:8px auto 10px;max-width:520px;padding:0 12px;font-size:15px;font-weight:bold;color:var(--g);position:relative;z-index:2}
 
-/* ---- winter / New Year: light snow in the hero only ---- */
-.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;contain:layout paint}
-.snow i{position:absolute;top:-16px;border-radius:50%;background:#eaf1fa;box-shadow:0 0 5px rgba(80,105,140,.35),0 0 1px rgba(255,255,255,.9) inset;animation:snow-fall linear infinite;will-change:transform}
-@keyframes snow-fall{0%{transform:translate3d(0,-16px,0)}100%{transform:translate3d(var(--dx,10px),var(--fall,420px),0)}}
+/* ---- New Year snow: full-page fixed layer ---- */
+.snow{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;contain:layout paint}
+.snow i{position:absolute;top:-6vh;left:0;font-style:normal;line-height:1;color:#e6eef9;text-shadow:0 0 6px rgba(80,105,140,.35);animation:snow-fall linear infinite}
+@keyframes snow-fall{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(var(--dx,0px),112vh,0) rotate(var(--rot,360deg))}}
+@keyframes snow-burst{0%{opacity:0;transform:translate3d(0,-6vh,0) rotate(0deg)}18%{opacity:var(--op,.7)}100%{opacity:0;transform:translate3d(var(--dx,0px),108vh,0) rotate(var(--rot,360deg))}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 
 /* ---- New Year countdown ---- */
@@ -165,10 +163,7 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 <div class="promo" dir="rtl"><div class="promo-track"><span>🎁 عرض رأس السنة · خصم ٣٠٪</span><span>🎁 بوكس عادي بسعر 1100 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1520 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span><span>🎁 عرض رأس السنة · خصم ٣٠٪</span><span>🎁 بوكس عادي بسعر 1100 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1520 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span></div></div>
 <div class="hero-shell">
 <section class="hero">
-  <div class="hero-media">
-    <img class="hero-main-image" src="logo2.jpg" alt="Nadeen Beauty - منتجات نادين بيوتي" onerror="this.style.display='none'">
-    <div class="snow" aria-hidden="true"></div>
-  </div>
+  <img class="hero-main-image" src="logo2.jpg" alt="Nadeen Beauty - منتجات نادين بيوتي" onerror="this.style.display='none'">
   <p class="tagline">روتين عناية كامل بالشعر والجسم، بمكونات طبيعية</p>
   <div class="cta">
     <a class="b1" href="#boxesTitle">تصفح البوكسات</a>
@@ -232,6 +227,7 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 </div></div>
 
 <a class="wafab" id="wafab" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 <div class="lb" id="lb" onclick="closeLb()"><button class="lbx" type="button" aria-label="إغلاق">✕</button><img id="lbImg" alt=""></div>
 
@@ -350,24 +346,33 @@ function send(){
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank");
 }
 
-/* ---- subtle snow, hero only: created once, pure CSS animation, no rAF loop ---- */
+/* ---- New Year snow: full-page layer, one build + a short load flurry, no rAF loop ---- */
 (function(){
-  var host = document.querySelector(".hero-shell .snow");
-  if(!host) return;
+  var layer = document.getElementById("snow");
+  if(!layer) return;
   if(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  function setFall(){ host.style.setProperty("--fall", (host.offsetHeight + 24) + "px"); }
-  var n = window.innerWidth < 560 ? 20 : 40, html = "";
-  for(var i=0;i<n;i++){
-    var size = (3 + Math.random()*4).toFixed(1);
-    html += '<i style="left:'+(Math.random()*100).toFixed(2)+'%;width:'+size+'px;height:'+size+'px;'
-      + 'opacity:'+(0.5 + Math.random()*0.4).toFixed(2)+';'
-      + 'animation-duration:'+(8 + Math.random()*10).toFixed(1)+'s;'
-      + 'animation-delay:-'+(Math.random()*16).toFixed(1)+'s;'
-      + '--dx:'+(Math.random()*36-18).toFixed(0)+'px"></i>';
+  var narrow = window.innerWidth < 560;
+  var html = "", i;
+  for(i=0;i<(narrow?30:60);i++){
+    var dur = (10 + Math.random()*12).toFixed(1);
+    html += '<i style="left:'+(Math.random()*100).toFixed(2)+'%;font-size:'+(10 + Math.random()*14).toFixed(1)+'px;'
+      + 'opacity:'+(0.3 + Math.random()*0.45).toFixed(2)+';'
+      + '--dx:'+(Math.random()*70-35).toFixed(0)+'px;--rot:'+(180 + Math.random()*540).toFixed(0)+'deg;'
+      + 'animation:snow-fall '+dur+'s linear -'+(Math.random()*dur).toFixed(1)+'s infinite">❄️</i>';
   }
-  host.innerHTML = html;
-  setFall();
-  window.addEventListener("resize", setFall, {passive:true});
+  layer.innerHTML = html;
+  var burst = "", b;
+  for(b=0;b<(narrow?14:26);b++){
+    burst += '<i style="left:'+(Math.random()*100).toFixed(2)+'%;font-size:'+(10 + Math.random()*10).toFixed(1)+'px;'
+      + '--op:'+(0.55 + Math.random()*0.2).toFixed(2)+';'
+      + '--dx:'+(Math.random()*80-40).toFixed(0)+'px;--rot:'+(180 + Math.random()*360).toFixed(0)+'deg;'
+      + 'animation:snow-burst '+(1.2 + Math.random()*0.6).toFixed(2)+'s ease-in -'+(Math.random()*0.5).toFixed(2)+'s forwards">❄️</i>';
+  }
+  layer.insertAdjacentHTML("beforeend", burst);
+  setTimeout(function(){
+    var bs = layer.querySelectorAll("i");
+    for(var k=0;k<bs.length;k++){ if(bs[k].style.animation.indexOf("snow-burst") > -1) bs[k].parentNode.removeChild(bs[k]); }
+  }, 2200);
 })();
 
 /* ---- New Year countdown to 2027-01-01 00:00 Cairo (UTC+2) ---- */
