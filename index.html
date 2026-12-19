@@ -60,6 +60,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hero-shell:before{content:"";position:absolute;inset:0;z-index:-1;background:url("logo.png") center 25%/190px auto repeat;opacity:.03;pointer-events:none}
 .hero{text-align:center;padding:0 4px 14px;margin:0;position:relative;background:transparent}
 .hero-main-image{display:block;width:min(100%,560px);height:auto;object-fit:contain;margin:0 auto;position:relative;z-index:1}
+.hero-media{position:relative;width:min(100%,560px);margin:0 auto;line-height:0}
+.hero-media .hero-main-image{width:100%}
 .cta{display:flex;gap:10px;justify-content:center;max-width:420px;margin:2px auto 12px;position:relative;z-index:2}
 .cta a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:bold;font-size:15px;text-decoration:none;border:2px solid var(--g)}
 .cta .b1{background:var(--g);color:#fff}
@@ -134,6 +136,7 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .grid{grid-template-columns:repeat(4,1fr);gap:16px}
   .box .info button{max-width:280px}
   .hero-main-image{width:min(100%,620px)}
+  .hero-media{width:min(100%,620px)}
   .hero-shell:before{display:block;inset:-12%;background:url("logo2.jpg") center center/cover no-repeat;filter:blur(32px) saturate(1.05);opacity:.45}
   .sheet{align-items:center;justify-content:center}
   .panel{max-width:560px;border-radius:20px}
@@ -141,13 +144,31 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .note{width:fit-content;max-width:calc(100% - 32px);margin:10px auto 0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--mut);font-weight:bold;text-align:center}
 .card.out button[disabled]{background:#b8b2a5;color:#fff;cursor:not-allowed}
 .tagline{margin:8px auto 10px;max-width:520px;padding:0 12px;font-size:15px;font-weight:bold;color:var(--g);position:relative;z-index:2}
+
+/* ---- winter / New Year: light snow in the hero only ---- */
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;contain:layout paint}
+.snow i{position:absolute;top:-16px;border-radius:50%;background:#eaf1fa;box-shadow:0 0 5px rgba(80,105,140,.35),0 0 1px rgba(255,255,255,.9) inset;animation:snow-fall linear infinite;will-change:transform}
+@keyframes snow-fall{0%{transform:translate3d(0,-16px,0)}100%{transform:translate3d(var(--dx,10px),var(--fall,420px),0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+/* ---- New Year countdown ---- */
+.cd{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:fit-content;max-width:calc(100% - 32px);margin:14px auto 2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:bold;color:var(--g);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.cd-nums{display:flex;align-items:center;gap:6px}
+.cd-nums[hidden]{display:none}
+.cd-nums b{display:flex;flex-direction:column;align-items:center;min-width:38px;background:var(--g);color:#fff;border-radius:10px;padding:4px 6px;font-size:15px;line-height:1.1}
+.cd-nums b small{font-size:9.5px;font-weight:normal;opacity:.85;margin-top:2px}
+.cd-nums i{color:var(--gold);font-style:normal;font-size:14px}
+@media(max-width:400px){.cd{padding:7px 12px;gap:6px}.cd-nums b{min-width:33px;font-size:13.5px}.cd-nums b small{font-size:9px}}
 </style>
 </head>
 <body>
-<div class="promo" dir="rtl"><div class="promo-track"><span>🎁 بوكس عادي بسعر 1300 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1900 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span><span>🎁 بوكس عادي بسعر 1300 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1900 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span></div></div>
+<div class="promo" dir="rtl"><div class="promo-track"><span>🎁 عرض رأس السنة · خصم ٣٠٪</span><span>🎁 بوكس عادي بسعر 1100 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1520 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span><span>🎁 عرض رأس السنة · خصم ٣٠٪</span><span>🎁 بوكس عادي بسعر 1100 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1520 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span></div></div>
 <div class="hero-shell">
 <section class="hero">
-  <img class="hero-main-image" src="logo2.jpg" alt="Nadeen Beauty - منتجات نادين بيوتي" onerror="this.style.display='none'">
+  <div class="hero-media">
+    <img class="hero-main-image" src="logo2.jpg" alt="Nadeen Beauty - منتجات نادين بيوتي" onerror="this.style.display='none'">
+    <div class="snow" aria-hidden="true"></div>
+  </div>
   <p class="tagline">روتين عناية كامل بالشعر والجسم، بمكونات طبيعية</p>
   <div class="cta">
     <a class="b1" href="#boxesTitle">تصفح البوكسات</a>
@@ -164,6 +185,16 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 <h2 class="sec" id="boxesTitle">البوكسات</h2>
 <div class="boxes" id="boxes"></div>
+<div class="cd" id="cd">
+  <span>⏳ العرض بيخلص بعد</span>
+  <span class="cd-nums" id="cdNums" hidden>
+    <b><span id="cdD">00</span><small>يوم</small></b><i>:</i>
+    <b><span id="cdH">00</span><small>ساعة</small></b><i>:</i>
+    <b><span id="cdM">00</span><small>دقيقة</small></b><i>:</i>
+    <b><span id="cdS">00</span><small>ثانية</small></b>
+  </span>
+  <span id="cdEnd">١ يناير ٢٠٢٧</span>
+</div>
 
 <h2 class="sec" id="productsTitle">المنتجات</h2>
 <div class="grid" id="products"></div>
@@ -226,10 +257,10 @@ function track(n, p){
 document.getElementById("wafab").addEventListener("click", () => track("whatsapp_chat"));
 const soldScents = ["Vanilla"];
 const scents = ["Vanilla","J'adore","Good Girl","Crazy Love","Bleu Chanel","Gucci","Scandal"];const boxes = [
-  {id:"b1",name:"البوكس العادي",price:1300,old:1570,sale:true,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
+  {id:"b1",name:"البوكس العادي",price:1100,old:1570,sale:true,badge:"-٣٠٪",d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك",img:"box1.jpg"},
   {id:"b2",name:"برو بوكس",price:1970,soldout:true,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست",img:"box2.jpg"},
   {id:"b3",name:"هيرو بوكس",price:2570,soldout:true,d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست، بودي سكراب",img:"box3.jpg"},
-  {id:"b4",name:"ميديام بوكس",price:1900,old:2170,sale:true,d:"شامبو، بلسم، هير ماسك، زيت، سيروم، مخمرية، بودي سكراب",img:"box4.jpg"}
+  {id:"b4",name:"ميديام بوكس",price:1520,old:2170,sale:true,badge:"-٣٠٪",d:"شامبو، بلسم، هير ماسك، زيت، سيروم، مخمرية، بودي سكراب",img:"box4.jpg"}
 ];
 const products = [
   {id:"p1",name:"شامبو",price:200,d:"500 مل · لتنظيف لطيف للشعر",img:"shampoo.jpg.jpeg"},
@@ -318,6 +349,54 @@ function send(){
   track("whatsapp_order", {currency:"EGP", value:sum()+f, shipping:f, governorate:g, area:chosenArea, payment:pay});
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank");
 }
+
+/* ---- subtle snow, hero only: created once, pure CSS animation, no rAF loop ---- */
+(function(){
+  var host = document.querySelector(".hero-shell .snow");
+  if(!host) return;
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  function setFall(){ host.style.setProperty("--fall", (host.offsetHeight + 24) + "px"); }
+  var n = window.innerWidth < 560 ? 20 : 40, html = "";
+  for(var i=0;i<n;i++){
+    var size = (3 + Math.random()*4).toFixed(1);
+    html += '<i style="left:'+(Math.random()*100).toFixed(2)+'%;width:'+size+'px;height:'+size+'px;'
+      + 'opacity:'+(0.5 + Math.random()*0.4).toFixed(2)+';'
+      + 'animation-duration:'+(8 + Math.random()*10).toFixed(1)+'s;'
+      + 'animation-delay:-'+(Math.random()*16).toFixed(1)+'s;'
+      + '--dx:'+(Math.random()*36-18).toFixed(0)+'px"></i>';
+  }
+  host.innerHTML = html;
+  setFall();
+  window.addEventListener("resize", setFall, {passive:true});
+})();
+
+/* ---- New Year countdown to 2027-01-01 00:00 Cairo (UTC+2) ---- */
+(function(){
+  var target = new Date("2027-01-01T00:00:00+02:00").getTime();
+  var nums = document.getElementById("cdNums"), end = document.getElementById("cdEnd");
+  if(!nums || isNaN(target)) return;
+  var el = {d:document.getElementById("cdD"), h:document.getElementById("cdH"), m:document.getElementById("cdM"), s:document.getElementById("cdS")};
+  var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+  var t;
+  function tick(){
+    var left = target - Date.now();
+    if(left <= 0){
+      el.d.textContent = "00"; el.h.textContent = "00"; el.m.textContent = "00"; el.s.textContent = "00";
+      if(end) end.textContent = "العرض خلص";
+      clearInterval(t);
+      return;
+    }
+    var sec = Math.floor(left/1000);
+    el.d.textContent = Math.floor(sec/86400);
+    el.h.textContent = pad(Math.floor(sec%86400/3600));
+    el.m.textContent = pad(Math.floor(sec%3600/60));
+    el.s.textContent = pad(sec%60);
+  }
+  if(end) end.style.display = "none";
+  nums.hidden = false;
+  tick();
+  t = setInterval(tick, 1000);
+})();
 </script>
 </body>
 </html>
