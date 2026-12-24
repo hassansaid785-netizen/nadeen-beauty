@@ -160,6 +160,100 @@ body.hasbar .wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
+<!-- ===== Nadeen intro: paste this block right after <body> ===== -->
+<div id="nbIntro">
+  <div id="nbStage">
+    <img id="nbLogo" src="logo.svg" alt="">
+    <canvas id="nbCv"></canvas>
+    <img id="nbHat" src="santa.svg" alt="">
+    <div id="nbHny">HAPPY NEW YEAR</div>
+  </div>
+</div>
+<style>
+#nbIntro{position:fixed;inset:0;z-index:99999;background:#f6f3ec;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .45s ease}
+#nbIntro.nb-out{opacity:0;pointer-events:none}
+#nbStage{--w:min(62vw,330px);position:relative;width:var(--w);display:flex;flex-direction:column;align-items:center}
+#nbLogo{width:var(--w);height:auto;display:block;opacity:0;transition:opacity .25s linear}
+#nbLogo.nb-on{opacity:1}
+#nbCv{position:absolute;top:0;left:0;width:var(--w);height:var(--w);display:block;opacity:1;transition:opacity .25s linear}
+#nbCv.nb-fade{opacity:0}
+#nbHat{position:absolute;width:50%;left:23.5%;top:-25.2%;opacity:0;transform-origin:60% 92%;transform:translateY(-26%) rotate(-14deg)}
+#nbHat.nb-drop{animation:nbHatDrop .55s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes nbHatDrop{0%{opacity:0;transform:translateY(-26%) rotate(-14deg)}55%{opacity:1;transform:translateY(2%) rotate(-5deg)}100%{opacity:1;transform:translateY(0) rotate(-6deg)}}
+#nbHny{white-space:nowrap;margin-top:2%;font-family:Cairo,Tahoma,Arial,sans-serif;font-size:calc(var(--w)*.077);letter-spacing:.34em;text-indent:.34em;color:#1f4d3a;font-weight:400;opacity:0;transform:translateY(9px);transition:opacity .45s ease,transform .45s ease}
+#nbHny.nb-in{opacity:1;transform:none}
+</style>
+<script>
+(function(){
+  var intro=document.getElementById('nbIntro'),cv=document.getElementById('nbCv'),
+      logo=document.getElementById('nbLogo'),hat=document.getElementById('nbHat'),
+      hny=document.getElementById('nbHny');
+  if(!intro||!cv){return;}
+  var done=false;
+  function finish(){ if(done){return;} done=true; intro.classList.add('nb-out');
+    setTimeout(function(){ if(intro.parentNode){intro.parentNode.removeChild(intro);} },480); }
+  var bail=setTimeout(finish,4000);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ clearTimeout(bail); if(intro.parentNode){intro.parentNode.removeChild(intro);} return; }
+  intro.addEventListener('click',finish,{passive:true});
+  intro.addEventListener('touchstart',finish,{passive:true});
+
+  function reveal(){
+    logo.classList.add('nb-on'); cv.classList.add('nb-fade');
+    hat.classList.add('nb-drop');
+    setTimeout(function(){ hny.classList.add('nb-in'); },240);
+    setTimeout(function(){ clearTimeout(bail); finish(); },1050);
+  }
+
+  var W=cv.clientWidth||Math.min(window.innerWidth*.62,330);
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(W*dpr);
+  var ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+
+  var img=new Image(), parts=[], startT=0, DUR=900;
+  img.onerror=function(){ clearTimeout(bail); reveal(); };
+  img.onload=function(){
+    try{ build(); requestAnimationFrame(frame); }
+    catch(e){ clearTimeout(bail); reveal(); }
+  };
+  img.src='logo.svg';
+
+  function build(){
+    var N=400, off=document.createElement('canvas');
+    off.width=N; off.height=N;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,N,N);
+    var d=o.getImageData(0,0,N,N).data, step=4, s=W/N;
+    var span=Math.min(window.innerWidth,window.innerHeight)*0.55;
+    for(var y=0;y<N;y+=step){ for(var x=0;x<N;x+=step){
+      if(d[(y*N+x)*4+3]>140){
+        var ang=Math.random()*Math.PI*2, rad=(0.35+Math.random()*0.90)*span;
+        parts.push({tx:x*s,ty:y*s,sx:W/2+Math.cos(ang)*rad,sy:W/2+Math.sin(ang)*rad*0.85,
+                    d:Math.random()*0.30,sz:Math.max(1.1,step*s*0.62)});
+      }
+    }}
+    if(!parts.length){ throw new Error('no particles'); }
+  }
+  function ease(t){ return 1-Math.pow(1-t,3); }
+
+  function frame(now){
+    if(!startT){ startT=now; }
+    var el=now-startT, allDone=true;
+    ctx.clearRect(0,0,W,W);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i], t=(el/DUR)-p.d;
+      if(t<0){ t=0; }
+      if(t<1){ allDone=false; }
+      var k=ease(Math.min(1,t));
+      ctx.fillStyle='rgba(31,77,58,'+(0.20+0.80*k)+')';
+      ctx.fillRect(p.sx+(p.tx-p.sx)*k-p.sz/2, p.sy+(p.ty-p.sy)*k-p.sz/2, p.sz, p.sz);
+    }
+    if(!allDone){ requestAnimationFrame(frame); return; }
+    reveal();
+  }
+})();
+</script>
+<!-- ===== end Nadeen intro ===== -->
+
 <div class="promo" dir="rtl"><div class="promo-track"><span>🎁 عرض رأس السنة · خصم ٣٠٪</span><span>🎁 بوكس عادي بسعر 1100 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1520 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span><span>🎁 عرض رأس السنة · خصم ٣٠٪</span><span>🎁 بوكس عادي بسعر 1100 جنيه بدل 1570</span><span>🎁 بوكس ميديام بسعر 1520 جنيه بدل 2170</span><span>🚚 شامبو + بلسم + هير ماسك = توصيل مجاني</span><span>🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني</span></div></div>
 <div class="hero-shell">
 <section class="hero">
