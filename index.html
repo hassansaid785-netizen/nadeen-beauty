@@ -437,6 +437,20 @@ function send(){
   t += "العنوان: "+a+"\n";
   t += "الدفع: "+pay+"\n";
   track("whatsapp_order", {currency:"EGP", value:sum()+f, shipping:f, governorate:g, area:chosenArea, payment:pay});
+  /* --- حفظ الأوردر في الشيت قبل فتح واتساب --- */
+  try{
+    var fd = new URLSearchParams();
+    fd.append("name", n);
+    fd.append("phone", p);
+    fd.append("gov", g + ar);
+    fd.append("addr", a);
+    fd.append("items", Object.values(cart).map(function(i){ return i.name+" × "+i.qty; }).join(" | "));
+    fd.append("sub", sum());
+    fd.append("ship", (f===0 && freeShip()) ? 0 : f);
+    fd.append("total", sum()+f);
+    fd.append("pay", pay);
+    fetch("https://script.google.com/macros/s/AKfycbwYTC2oZCEEhEsCIzq_-3X1YAPui15A7GngcBHmrTpivGBAHUMWtEVcKGgunwLwXjWlnQ/exec", {method:"POST", mode:"no-cors", body:fd, keepalive:true});
+  }catch(e){}
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t), "_blank");
 }
 
