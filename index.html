@@ -234,8 +234,30 @@ h2.sec{font-size:clamp(24px,3vw,34px);font-weight:800;margin:0;color:var(--ink);
 select,input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.75);color:var(--ink);font:inherit;font-size:14px;margin:0 0 9px}
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%231f4d3a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 15px) 50%;background-size:12px 8px;padding-inline-end:34px}
 [dir="rtl"] select{background-position:15px 50%}
-.card select{margin:2px 0 6px;font-size:12.5px;padding:8px 10px}
-.card select[dir="rtl"],.card [dir="rtl"] select{padding-inline-end:30px}
+/* ---------- scent pills ---------- */
+.scent-pills{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.scent-pill{border:1px solid var(--line-2);background:rgba(255,255,255,.5);color:var(--g);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .12s}
+.scent-pill:hover{background:#fff}
+.scent-pill:active{transform:scale(.96)}
+.scent-pill.on{background:var(--g);border-color:var(--g);color:#fff}
+.scent-pill[disabled]{background:transparent;border-color:var(--line);color:var(--mut);text-decoration:line-through;cursor:not-allowed;opacity:.6}
+.box-buy .scent-pills{justify-content:flex-end;margin:0 0 9px}
+@media(max-width:700px){.box-buy .scent-pills{justify-content:flex-start}}
+@media(max-width:700px){.card .scent-pills{gap:5px}.card .scent-pill{font-size:11px;padding:5px 8px}}
+.row.unit{display:block}
+.row.unit .unit-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row.unit .rm{border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+.row.unit .scent-pills{margin:8px 0 2px}
+.cart-pills .scent-pill{font-size:11px;padding:5px 9px}
+
+/* ---------- fly to cart ---------- */
+.fly-layer{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden}
+.fly-img{position:fixed;border-radius:14px;object-fit:cover;transform-origin:center;will-change:transform,opacity}
+@keyframes cartBounce{0%{transform:scale(1)}38%{transform:scale(1.1)}72%{transform:scale(.98)}100%{transform:scale(1)}}
+.cart-bounce{animation:cartBounce .52s cubic-bezier(.2,.8,.2,1)}
+@keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+#cartCount.pop{animation:badgePop .42s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.cart-bounce,#cartCount.pop{animation:none}}
 
 /* ---------- video card ---------- */
 .video-rail{position:sticky;top:calc(var(--hdr) + 20px)}
@@ -444,7 +466,7 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
       <a href="#about" data-i18n="navAbout">من نحن</a>
     </nav>
     <div class="hdr-act">
-      <button class="pill" type="button" onclick="openCart()" data-i18n-aria="cartWord" aria-label="السلة"><span data-i18n="cartWord">السلة</span><b id="cartCount">0</b></button>
+      <button class="pill" type="button" id="cartBtn" onclick="openCart()" data-i18n-aria="cartWord" aria-label="السلة"><span data-i18n="cartWord">السلة</span><b id="cartCount">0</b></button>
       <button class="pill lang-btn" type="button" id="langBtn" onclick="toggleLang()" aria-label="English">EN</button>
     </div>
   </div>
@@ -670,10 +692,10 @@ const soldScents = ["Vanilla", "Bleu Chanel"];
 const scents = ["Vanilla", "J'adore", "Good Girl", "Crazy Love", "Bleu Chanel", "Gucci", "Scandal"];
 
 const boxes = [
-  {id:"b1", name:"البوكس العادي", nameEn:"The Classic Box", price:1100, old:1570, sale:true, badge:"-٣٠٪", badgeEn:"-30%", d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك", dEn:"Shampoo, conditioner, oil, serum, mukhammariya, hair mask", img:"new-box1.jpg"},
+  {id:"b1", name:"البوكس العادي", nameEn:"The Classic Box", price:1100, old:1570, sale:true, badge:"-٣٠٪", badgeEn:"-30%", d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك", dEn:"Shampoo, conditioner, oil, serum, mukhammariya, hair mask", img:"new-box1.jpg", scent:true},
+  {id:"b4", name:"ميديام بوكس", nameEn:"Medium Box", price:1520, old:2170, sale:true, badge:"-٣٠٪", badgeEn:"-30%", d:"شامبو، بلسم، هير ماسك، زيت، سيروم، مخمرية، بودي سكراب", dEn:"Shampoo, conditioner, hair mask, oil, serum, mukhammariya, body scrub", img:"new-box4.jpg", scent:true},
   {id:"b2", name:"برو بوكس", nameEn:"Pro Box", price:1970, soldout:true, d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست", dEn:"Shampoo, conditioner, oil, serum, mukhammariya, hair mask, hair mist", img:"new-box2.jpg"},
   {id:"b3", name:"هيرو بوكس", nameEn:"Hero Box", price:2570, soldout:true, d:"شامبو، بلسم، زيت، سيروم، مخمرية، هير ماسك، هير ميست، بودي سكراب", dEn:"Shampoo, conditioner, oil, serum, mukhammariya, hair mask, hair mist, body scrub", img:"new-box3.jpg"},
-  {id:"b4", name:"ميديام بوكس", nameEn:"Medium Box", price:1520, old:2170, sale:true, badge:"-٣٠٪", badgeEn:"-30%", d:"شامبو، بلسم، هير ماسك، زيت، سيروم، مخمرية، بودي سكراب", dEn:"Shampoo, conditioner, hair mask, oil, serum, mukhammariya, body scrub", img:"new-box4.jpg"}
 ];
 
 const products = [
@@ -745,35 +767,119 @@ function priceHtml(p){
 function btnHtml(p){
   return p.soldout
     ? '<button class="btn-add" type="button" disabled>' + t("soldout") + '</button>'
-    : '<button class="btn-add" type="button" onclick="add(\'' + p.id + '\')">' + t("addToCart") + '</button>';
+    : '<button class="btn-add" type="button" onclick="add(\'' + p.id + '\', this)">' + t("addToCart") + '</button>';
 }
-function scentSelect(p){
-  return '<select class="scent" id="s_' + p.id + '" aria-label="' + t("pickScentOpt") + '">' +
-    (p.ask ? '<option value="" disabled selected>' + t("pickScentOpt") + '</option>' : '') +
-    scents.map((s, i) => soldScents.includes(s)
-      ? '<option disabled>' + s + ' (' + t("soldoutWord") + ')</option>'
-      : '<option' + (!p.ask && i === scents.findIndex(x => !soldScents.includes(x)) ? ' selected' : '') + '>' + s + '</option>'
-    ).join("") + '</select>';
+/* Box scent behaviour while Hassan decides between the two: "single" = one scent per
+   box (tapping another swaps it), "multi" = every scent tapped is its own box. */
+const BOX_SCENT_MODE = "single";
+
+function scentPills(p){
+  return '<div class="scent-pills" data-pills="' + p.id + '" role="group" aria-label="' + t("pickScentOpt") + '">' +
+    scents.map(s => {
+      const out = soldScents.includes(s);
+      return '<button type="button" class="scent-pill" data-scent="' + s + '" aria-pressed="false"' +
+        (out ? ' disabled aria-disabled="true"' : '') + '>' + s + '</button>';
+    }).join("") + '</div>';
+}
+function cardImg(id){
+  const card = document.querySelector('[data-id="' + id + '"]');
+  return card ? card.querySelector(".img img") : null;
+}
+const boxChoice = {};
+function boxChoiceOf(id){
+  const c = boxChoice[id];
+  if(c && !soldScents.includes(c)) return c;
+  return scents.find(s => !soldScents.includes(s)) || "";
+}
+function setBoxChoice(id, scent){
+  boxChoice[id] = scent;
+  updatePills();
+}
+function boxUnits(id){
+  const out = [];
+  Object.entries(cart).forEach(([k, v]) => {
+    if(k.indexOf(id + "|") !== 0) return;
+    for(let n = 0; n < v.qty; n++) out.push({key:k, scent:k.split("|")[1]});
+  });
+  return out;
+}
+function setUnitScent(id, idx, scent){
+  const u = boxUnits(id)[idx];
+  const item = allItems().find(x => x.id === id);
+  if(!u || !item || u.scent === scent || soldScents.includes(scent)) return;
+  const toKey = id + "|" + scent;
+  if(!cart[toKey]) cart[toKey] = {price:item.price, qty:0};
+  cart[toKey].qty++;
+  cart[u.key].qty--;
+  if(cart[u.key].qty <= 0) delete cart[u.key];
+  refresh();
+}
+function removeUnit(id, idx){
+  const u = boxUnits(id)[idx];
+  if(!u) return;
+  cart[u.key].qty--;
+  if(cart[u.key].qty <= 0) delete cart[u.key];
+  refresh();
+}
+function unitPills(id, current){
+  return scents.map(s => {
+    const out = soldScents.includes(s);
+    return '<button type="button" class="scent-pill' + (s === current ? ' on' : '') + '" data-scent="' + s + '"' +
+      (out ? ' disabled aria-disabled="true"' : '') + '>' + s + '</button>';
+  }).join("");
+}
+function updatePills(){
+  document.querySelectorAll("[data-pills]").forEach(host => {
+    const id = host.getAttribute("data-pills");
+    const isBox = boxes.some(b => b.id === id);
+    const chosen = isBox ? boxChoiceOf(id) : "";
+    host.querySelectorAll(".scent-pill").forEach(btn => {
+      const s = btn.getAttribute("data-scent");
+      const on = isBox ? (s === chosen) : !!cart[id + "|" + s];
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+}
+function pickScent(id, scent, el){
+  const item = allItems().find(x => x.id === id);
+  if(!item || item.soldout || soldScents.includes(scent)) return;
+  const isBox = boxes.some(b => b.id === id);
+  if(isBox){ setBoxChoice(id, scent); return; }
+  const key = id + "|" + scent;
+  if(cart[key]){
+    cart[key].qty--;
+    if(cart[key].qty <= 0) delete cart[key];
+    refresh();
+    return;
+  }
+  cart[key] = {price:item.price, qty:1};
+  track("add_to_cart", {currency:"EGP", value:item.price, items:[{item_id:item.id, item_name:nm(item), price:item.price, quantity:1}]});
+  refresh();
+  toast(t("toastAdded"));
+  flyToCart(cardImg(id) || el, bounceCart);
 }
 
 function renderBoxes(){
   document.getElementById("boxesList").innerHTML = boxes.map(b =>
-    '<article class="box-row ceramic' + (b.soldout ? ' out' : '') + '">' +
+    '<article class="box-row ceramic' + (b.soldout ? ' out' : '') + '" data-id="' + b.id + '">' +
       '<div class="box-media">' + imgTag(b) + '</div>' +
       '<div class="box-body"><h3>' + nm(b) + '</h3><p class="d">' + ds(b) + '</p></div>' +
-      '<div class="box-buy">' + priceHtml(b) + (b.scent ? scentSelect(b) : '') + btnHtml(b) + '</div>' +
+      '<div class="box-buy">' + priceHtml(b) + (b.scent && !b.soldout ? scentPills(b) : '') + btnHtml(b) + '</div>' +
     '</article>').join("");
+  updatePills();
 }
 
 function renderProducts(){
   document.getElementById("productsList").innerHTML = products.map(p =>
-    '<article class="card ceramic' + (p.soldout ? ' out' : '') + '">' +
+    '<article class="card ceramic' + (p.soldout ? ' out' : '') + '" data-id="' + p.id + '">' +
       imgTag(p) +
       '<div class="card-body"><h3>' + nm(p) + '</h3><p class="d">' + ds(p) + '</p>' +
-      (p.scent ? scentSelect(p) : '') +
-      '<div class="buy"><div>' + priceHtml(p) + '</div>' + btnHtml(p) + '</div>' +
+      (p.scent ? scentPills(p) : '') +
+      '<div class="buy"><div>' + priceHtml(p) + '</div>' + (p.scent ? '' : btnHtml(p)) + '</div>' +
     '</div></article>').join("");
   revealCards();
+  updatePills();
 }
 
 function revealCards(){
@@ -806,13 +912,12 @@ function arItemLabel(key){
   const isBox = boxes.some(b => b.id === id);
   return isBox ? name + " (" + arT("scentWord") + ": " + scent + ")" : name + "(" + scent + ")";
 }
-function add(id){
+function add(id, el){
   const item = allItems().find(x => x.id === id);
   if(!item || item.soldout) return;
   let key = id;
   if(item.scent){
-    const sel = document.getElementById("s_" + id);
-    const s = sel ? sel.value : "";
+    const s = boxChoiceOf(id);
     if(!s){ alert(t("alertScent")); return; }
     key = id + "|" + s;
   }
@@ -821,7 +926,55 @@ function add(id){
   track("add_to_cart", {currency:"EGP", value:item.price, items:[{item_id:item.id, item_name:nm(item), price:item.price, quantity:1}]});
   refresh();
   toast(t("toastAdded"));
-  bump();
+  flyToCart(cardImg(id) || el, bounceCart);
+}
+
+/* ---------- fly to cart ---------- */
+function cartAnchor(){
+  const b = document.getElementById("cartCount");
+  const r = (b && b.getBoundingClientRect) ? b.getBoundingClientRect() : null;
+  return (r && r.width) ? {x:r.left + r.width/2, y:r.top + r.height/2} : {x:window.innerWidth - 40, y:28};
+}
+function bounceCart(){
+  const btn = document.getElementById("cartBtn");
+  if(btn){ btn.classList.remove("cart-bounce"); void btn.offsetWidth; btn.classList.add("cart-bounce"); setTimeout(() => btn.classList.remove("cart-bounce"), 560); }
+  const b = document.getElementById("cartCount");
+  if(b){ b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 460); }
+}
+function flyToCart(src, done){
+  const finish = () => { if(done) done(); };
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(!src || reduce || !src.getBoundingClientRect){ finish(); return; }
+  const r = src.getBoundingClientRect();
+  if(!r.width || !r.height){ finish(); return; }
+  let layer = document.getElementById("flyLayer");
+  if(!layer){ layer = document.createElement("div"); layer.id = "flyLayer"; layer.className = "fly-layer"; document.body.appendChild(layer); }
+  const img = document.createElement("img");
+  img.className = "fly-img"; img.alt = "";
+  img.src = src.currentSrc || src.src;
+  img.style.left = r.left + "px"; img.style.top = r.top + "px";
+  img.style.width = r.width + "px"; img.style.height = r.height + "px";
+  layer.appendChild(img);
+  const sx = r.left + r.width/2, sy = r.top + r.height/2;
+  const e = cartAnchor();
+  const bow = Math.max(90, Math.min(200, Math.abs(sy - e.y) * 0.45));
+  const cx = (sx + e.x)/2 + (sx < e.x ? bow : -bow);
+  const cy = Math.min(sy, e.y) - bow * 0.55;
+  const dur = 720, t0 = performance.now();
+  const cleanup = () => { if(img.parentNode) img.parentNode.removeChild(img); };
+  setTimeout(cleanup, dur + 600);
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function step(now){
+    const p = Math.min(1, (now - t0)/dur), k = ease(p);
+    const ax = sx + (cx - sx)*k, ay = sy + (cy - sy)*k;
+    const bx = cx + (e.x - cx)*k, by = cy + (e.y - cy)*k;
+    const x = ax + (bx - ax)*k, y = ay + (by - ay)*k;
+    img.style.transform = "translate(" + (x - sx) + "px," + (y - sy) + "px) scale(" + (1 - 0.84*k) + ")";
+    img.style.opacity = p < 0.86 ? "1" : String(Math.max(0, 1 - (p - 0.86)/0.14));
+    if(p < 1) requestAnimationFrame(step);
+    else { cleanup(); finish(); }
+  }
+  requestAnimationFrame(step);
 }
 function change(key, d){
   if(!cart[key]) return;
@@ -832,6 +985,29 @@ function change(key, d){
 function sum(){ return Object.values(cart).reduce((a, i) => a + i.price * i.qty, 0); }
 function count(){ return Object.values(cart).reduce((a, i) => a + i.qty, 0); }
 
+function arNum(n){ return lang === "en" ? String(n) : String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]); }
+
+function cartHTML(){
+  const boxIds = boxes.map(b => b.id);
+  const rows = [];
+  Object.entries(cart).forEach(([k, i]) => {
+    if(boxIds.indexOf(k.split("|")[0]) >= 0) return;
+    rows.push('<div class="row"><span>' + itemLabel(k) + '<br><small>' + money(i.price * i.qty) + '</small></span>' +
+      '<span class="qty"><button type="button" onclick="change(\'' + k.replace(/'/g, "\\'") + '\',-1)">-</button>' + i.qty +
+      '<button type="button" onclick="change(\'' + k.replace(/'/g, "\\'") + '\',1)">+</button></span></div>');
+  });
+  boxes.forEach(b => {
+    boxUnits(b.id).forEach((u, idx) => {
+      rows.push('<div class="row unit">' +
+        '<div class="unit-head"><span>' + (lang === "en" ? "Box " : "بوكس ") + arNum(idx + 1) + ' · ' + nm(b) + ' <small>' + money(b.price) + '</small></span>' +
+        '<button type="button" class="rm" aria-label="remove" onclick="removeUnit(\'' + b.id + '\',' + idx + ')">×</button></div>' +
+        '<div class="scent-pills cart-pills" data-unit="' + b.id + '" data-unit-i="' + idx + '">' + unitPills(b.id, u.scent) + '</div>' +
+        '</div>');
+    });
+  });
+  return rows.join("");
+}
+
 function refresh(){
   const has = count() > 0;
   const bar = document.getElementById("bar");
@@ -839,12 +1015,10 @@ function refresh(){
   document.body.classList.toggle("hasbar", has);
   document.getElementById("cartCount").textContent = count();
   document.getElementById("barBtn").textContent = t("barCart") + " (" + count() + ") - " + money(sum()) + " + " + t("barShipping");
-  document.getElementById("items").innerHTML = Object.entries(cart).map(([k, i]) =>
-    '<div class="row"><span>' + itemLabel(k) + '<br><small>' + money(i.price * i.qty) + '</small></span>' +
-    '<span class="qty"><button type="button" onclick="change(\'' + k.replace(/'/g, "\\'") + '\',-1)">-</button>' + i.qty +
-    '<button type="button" onclick="change(\'' + k.replace(/'/g, "\\'") + '\',1)">+</button></span></div>').join("");
+  document.getElementById("items").innerHTML = cartHTML();
   renderTotal();
   if(!has) closeCart();
+  updatePills();
 }
 
 /* ---------- governorates, areas, shipping ---------- */
@@ -935,6 +1109,13 @@ function bump(){
 }
 function closeLb(){ document.getElementById("lb").classList.remove("on"); }
 document.addEventListener("click", e => {
+  const pill = e.target.closest ? e.target.closest(".scent-pill") : null;
+  if(pill && !pill.disabled){
+    const unit = pill.closest("[data-unit]");
+    if(unit){ setUnitScent(unit.getAttribute("data-unit"), +unit.getAttribute("data-unit-i"), pill.getAttribute("data-scent")); return; }
+    const host = pill.closest("[data-pills]");
+    if(host){ pickScent(host.getAttribute("data-pills"), pill.getAttribute("data-scent"), pill); return; }
+  }
   const t2 = e.target;
   if(t2.matches && t2.matches(".img img")){ document.getElementById("lbImg").src = t2.src; document.getElementById("lb").classList.add("on"); }
 });
