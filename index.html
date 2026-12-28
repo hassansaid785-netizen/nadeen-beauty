@@ -104,8 +104,9 @@ button{font:inherit}
 /* ---------- header + mini nav ---------- */
 .hdr{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.82);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);border-bottom:1px solid var(--line)}
 .hdr-in{max-width:1200px;margin-inline:auto;padding:10px var(--pad);display:flex;align-items:center;gap:18px}
-.brand{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:15px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;line-height:1}
-.brand span{color:var(--g)}
+.brand{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none}
+.brand-mark{position:relative;display:block;width:52px;height:40px;overflow:hidden}
+.brand-mark img{position:absolute;top:-5px;left:50%;margin-left:-36px;height:72px;width:72px;max-width:none;display:block}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);margin-inline:auto}
 .nav a{position:relative;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;opacity:.72;padding:6px 2px;white-space:nowrap;transition:opacity .2s}
 .nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--g);transform:scaleX(0);transition:transform .25s}
@@ -119,7 +120,8 @@ button{font:inherit}
 .lang-btn{font-family:"Cairo",Tahoma,sans-serif;letter-spacing:.04em;min-width:56px;justify-content:center}
 @media(max-width:760px){
   .hdr-in{flex-wrap:wrap;gap:6px;padding:8px var(--pad) 6px}
-  .brand{font-size:12.5px;letter-spacing:.26em}
+  .brand-mark{width:43px;height:34px}
+  .brand-mark img{height:60px;width:60px;margin-left:-30px;top:-4px}
   .hdr-act{margin-inline-start:auto}
   .nav{order:3;width:100%;margin:0;gap:20px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none}
   .nav::-webkit-scrollbar{display:none}
@@ -146,18 +148,19 @@ button{font:inherit}
 .sc-stage{position:relative;aspect-ratio:1/.94;overflow:hidden}
 .sc-slide{position:absolute;inset:0;margin:0;opacity:0;animation:scCycle 32s linear infinite}
 .sc-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.sc-cap{position:absolute;inset-inline:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:14px;background:rgba(255,253,248,.68);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px -18px rgba(23,58,44,.7)}
+.sc-cap{position:absolute;inset-inline:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:14px;background:rgba(255,253,248,.9);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px -18px rgba(23,58,44,.7)}
 .sc-cap span{font-weight:700;font-size:15px;color:var(--ink)}
 .sc-cap b{font-weight:800;font-size:15px;color:var(--g);white-space:nowrap}
 .sc-dots{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 0 14px}
-.sc-dots i{width:5px;height:5px;border-radius:999px;background:var(--g);opacity:.22;animation:scDot 32s linear infinite}
+.sc-dots i{width:5px;height:5px;border-radius:999px;background:var(--g);opacity:.22;transform:scaleX(1);transform-origin:center;will-change:transform,opacity;animation:scDot 32s linear infinite}
+.sc-paused .sc-slide,.sc-paused .sc-dots i{animation-play-state:paused}
 @keyframes scCycle{0%{opacity:0}1%{opacity:1}11.5%{opacity:1}13%{opacity:0}100%{opacity:0}}
-@keyframes scDot{0%{opacity:.22;width:5px}1%{opacity:1;width:16px}11.5%{opacity:1;width:16px}13%{opacity:.22;width:5px}100%{opacity:.22;width:5px}}
+@keyframes scDot{0%{opacity:.22;transform:scaleX(1)}1%{opacity:1;transform:scaleX(3.2)}11.5%{opacity:1;transform:scaleX(3.2)}13%{opacity:.22;transform:scaleX(1)}100%{opacity:.22;transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){
   .sc-slide{animation:none;opacity:0}
   .sc-slide:first-child{opacity:1}
   .sc-dots i{animation:none}
-  .sc-dots i:first-child{opacity:1;width:16px}
+  .sc-dots i:first-child{opacity:1;transform:scaleX(3.2)}
 }
 
 /* ---------- trust row ---------- */
@@ -207,7 +210,7 @@ h2.sec{font-size:clamp(24px,3vw,34px);font-weight:800;margin:0;color:var(--ink);
 .badge{position:absolute;top:10px;inset-inline-end:10px;z-index:2;background:rgba(23,58,44,.92);color:#f3e3b8;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
 .badge.out{background:rgba(168,67,47,.94);color:#fff}
 .card .img{aspect-ratio:1}
-.card-body{position:relative;z-index:1;margin-top:-22px;padding:13px 15px 15px;border-radius:18px 18px 0 0;background:rgba(255,253,248,.78);-webkit-backdrop-filter:blur(16px) saturate(1.12);backdrop-filter:blur(16px) saturate(1.12);border-top:1px solid rgba(255,255,255,.9);display:flex;flex-direction:column;gap:5px;flex:1}
+.card-body{position:relative;z-index:1;margin-top:-22px;padding:13px 15px 15px;border-radius:18px 18px 0 0;background:rgba(255,253,248,.9);border-top:1px solid rgba(255,255,255,.95);display:flex;flex-direction:column;gap:5px;flex:1}
 .card h3{margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
 .card .d{font-size:12px;color:var(--mut);margin:0;min-height:2.6em;line-height:1.55}
 .price{font-weight:800;font-size:16px;color:var(--g);white-space:nowrap}
@@ -250,10 +253,11 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .foot p{margin:0 auto 10px;font-size:13.5px;line-height:1.9;color:var(--ink);max-width:60ch}
 .foot .meta{font-size:12.5px;color:var(--mut)}
 .foot a{color:var(--g);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(31,77,58,.3)}
-.foot .brandmark{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--mut);margin-top:22px;display:block}
+.foot .social{max-width:78ch}
+.foot .foot-logo{display:block;margin:22px auto 0;height:86px;width:86px;object-fit:contain}
 
 /* ---------- fixed cart bar + fab + toast + lightbox ---------- */
-.bar{position:fixed;inset:auto 0 0 0;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,253,248,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:none;z-index:70}
+.bar{position:fixed;inset:auto 0 0 0;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,253,248,.97);border-top:1px solid var(--line);display:none;z-index:70}
 .bar button{width:100%;max-width:640px;margin-inline:auto;display:block;border:0;border-radius:999px;padding:14px;background:var(--g);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 16px 30px -18px rgba(31,77,58,.9)}
 .wafab{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 12px 26px -10px rgba(0,0,0,.4);z-index:65}
 body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -310,8 +314,10 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 /* ---- New Year snow: full-page fixed layer ---- */
 /* ---- New Year snow: full-page fixed layer ---- */
 .snow{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;contain:layout paint}
+.snow i:nth-child(even){animation-name:snow-fall-b}
 .snow i{position:absolute;top:-6vh;left:0;font-style:normal;line-height:1;color:#e6eef9;text-shadow:0 0 6px rgba(80,105,140,.35);animation:snow-fall linear infinite}
-@keyframes snow-fall{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(var(--dx,0px),112vh,0) rotate(var(--rot,360deg))}}
+@keyframes snow-fall{0%{transform:translate3d(-8px,0,0) rotate(0deg)}100%{transform:translate3d(8px,112vh,0) rotate(320deg)}}
+@keyframes snow-fall-b{0%{transform:translate3d(8px,0,0) rotate(0deg)}100%{transform:translate3d(-8px,112vh,0) rotate(-320deg)}}
 @keyframes snow-burst{0%{opacity:0;transform:translate3d(0,-6vh,0) rotate(0deg)}18%{opacity:var(--op,.7)}100%{opacity:0;transform:translate3d(var(--dx,0px),108vh,0) rotate(var(--rot,360deg))}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 
@@ -431,7 +437,7 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
 <header class="hdr" id="hdr">
   <div class="hdr-in">
-    <a class="brand" href="#top">NADEEN <span>BEAUTY</span></a>
+    <a class="brand" href="#top" aria-label="Nadeen Beauty"><span class="brand-mark"><img src="logo.svg" alt="Nadeen Beauty" decoding="async"></span></a>
     <nav class="nav" id="nav" aria-label="روابط الموقع">
       <a href="#boxes" data-i18n="navBoxes">البوكسات</a>
       <a href="#products" data-i18n="navProducts">المنتجات</a>
@@ -517,9 +523,9 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
         <p class="meta" data-i18n="footDeliver">🚚 التوصيل من 3 إلى 7 أيام عمل</p>
         <p class="meta" data-i18n="footPay">💵 الدفع: كاش عند الاستلام أو تحويل إنستا باي أو فودافون كاش</p>
         <p class="meta"><a href="https://wa.me/201025611482" target="_blank" rel="noopener" data-i18n="footWa">تواصل معنا على واتساب</a></p>
-        <p class="meta"><span data-i18n="footFollow">تابعنا على:</span> <a href="https://www.instagram.com/nadeen_products" target="_blank" rel="noopener" data-i18n="footIg">إنستجرام @nadeen_products</a> · <a href="https://www.tiktok.com/@nadeen.beauty3" target="_blank" rel="noopener" data-i18n="footTt">تيك توك @nadeen.beauty3</a></p>
+        <p class="meta social"><span data-i18n="footFollow">تابعنا على:</span> <a href="https://www.instagram.com/nadeen_products" target="_blank" rel="noopener" data-i18n="footIg">إنستجرام @nadeen_products</a> · <a href="https://www.tiktok.com/@nadeen.beauty3" target="_blank" rel="noopener" data-i18n="footTt">تيك توك @nadeen.beauty3</a> · <a href="https://www.facebook.com/share/14ztSyQdJz3/" target="_blank" rel="noopener" data-i18n="footFb">فيسبوك</a></p>
         <p class="meta" data-i18n="footCopy">© نادين بيوتي</p>
-        <span class="brandmark">Nadeen Beauty · Cairo</span>
+        <img class="foot-logo" src="logo.svg" alt="Nadeen Beauty" width="86" height="86" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -582,7 +588,7 @@ const I18N = {
     footDeliver: "🚚 التوصيل من 3 إلى 7 أيام عمل",
     footPay: "💵 الدفع: كاش عند الاستلام أو تحويل إنستا باي أو فودافون كاش",
     footWa: "تواصل معنا على واتساب", footFollow: "تابعنا على:", footCopy: "© نادين بيوتي",
-    footIg: "إنستجرام @nadeen_products", footTt: "تيك توك @nadeen.beauty3",
+    footIg: "إنستجرام @nadeen_products", footTt: "تيك توك @nadeen.beauty3", footFb: "فيسبوك",
     cartTitle: "سلة الطلب", chooseGov: "اختار المحافظة",
     areaPh: "اختار منطقتك أو اكتب اسمها للبحث",
     namePh: "الاسم بالكامل", phonePh: "رقم الموبايل (11 رقم)",
@@ -626,7 +632,7 @@ const I18N = {
     footDeliver: "🚚 Delivery takes 3 to 7 working days",
     footPay: "💵 Payment: cash on delivery, or an InstaPay or Vodafone Cash transfer",
     footWa: "Message us on WhatsApp", footFollow: "Follow us:", footCopy: "© Nadeen Beauty",
-    footIg: "Instagram @nadeen_products", footTt: "TikTok @nadeen.beauty3",
+    footIg: "Instagram @nadeen_products", footTt: "TikTok @nadeen.beauty3", footFb: "Facebook",
     cartTitle: "Your order", chooseGov: "Choose governorate",
     areaPh: "Choose your area or type its name to search",
     namePh: "Full name", phonePh: "Mobile number (11 digits)",
@@ -1055,6 +1061,16 @@ function toggleLang(){
   io.observe(v);
 })();
 
+/* ---------- stop the showcase from animating while it is off screen ---------- */
+(function(){
+  const sc = document.querySelector(".showcase");
+  if(!sc || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ sc.classList.toggle("sc-paused", !e.isIntersecting); });
+  }, {threshold:0});
+  io.observe(sc);
+})();
+
 /* ---------- boot ---------- */
 (function(){
   let saved = null;
@@ -1074,12 +1090,12 @@ function toggleLang(){
   if(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   var narrow = window.innerWidth < 560;
   var html = "", i;
-  for(i=0;i<(narrow?30:60);i++){
+  for(i=0;i<(narrow?12:20);i++){
     var dur = (10 + Math.random()*12).toFixed(1);
     html += '<i style="left:'+(Math.random()*100).toFixed(2)+'%;font-size:'+(10 + Math.random()*14).toFixed(1)+'px;'
       + 'opacity:'+(0.3 + Math.random()*0.45).toFixed(2)+';'
-      + '--dx:'+(Math.random()*70-35).toFixed(0)+'px;--rot:'+(180 + Math.random()*540).toFixed(0)+'deg;'
-      + 'animation:snow-fall '+dur+'s linear -'+(Math.random()*dur).toFixed(1)+'s infinite">❄️</i>';
+      + ''
+      + 'will-change:transform;animation:snow-fall '+dur+'s linear -'+(Math.random()*dur).toFixed(1)+'s infinite">❄️</i>';
   }
   layer.innerHTML = html;
   var burst = "", b;
