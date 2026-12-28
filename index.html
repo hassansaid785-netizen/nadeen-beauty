@@ -634,7 +634,7 @@ const I18N = {
     msgIntro: "أهلاً نادين بيوتي، عاوز أطلب:\n",
     msgProducts: "المنتجات", msgShipping: "الشحن", msgTotal: "الإجمالي",
     msgName: "الاسم", msgPhone: "الموبايل", msgAddr: "العنوان", msgPay: "الدفع",
-    msgFree: "مجاني (عرض)", scentWord: "مخمرية",
+    msgFree: "مجاني (عرض)", scentWord: "مخمرية", qtyWord: "الكمية", priceWord: "السعر",
     cdPrefix: "⏳ العرض بيخلص بعد", cdDay: "يوم", cdHour: "ساعة", cdMin: "دقيقة", cdSec: "ثانية",
     cdEnd: "١ يناير ٢٠٢٧", offerEnded: "العرض خلص",
     videoLabel: "فيديو نادين بيوتي",
@@ -678,7 +678,7 @@ const I18N = {
     msgIntro: "Hello Nadeen Beauty, I'd like to order:\n",
     msgProducts: "Products", msgShipping: "Shipping", msgTotal: "Total",
     msgName: "Name", msgPhone: "Mobile", msgAddr: "Address", msgPay: "Payment",
-    msgFree: "Free (offer)", scentWord: "Mukhammariya",
+    msgFree: "Free (offer)", scentWord: "Mukhammariya", qtyWord: "Qty", priceWord: "Price",
     cdPrefix: "⏳ Offer ends in", cdDay: "days", cdHour: "hours", cdMin: "mins", cdSec: "secs",
     cdEnd: "1 January 2027", offerEnded: "Offer ended",
     videoLabel: "Nadeen Beauty video",
@@ -897,7 +897,7 @@ function itemLabel(key){
   const name = item ? nm(item) : id;
   if(!scent) return name;
   const isBox = boxes.some(b => b.id === id);
-  return isBox ? name + " (" + t("scentWord") + ": " + scent + ")" : name + "(" + scent + ")";
+  return isBox ? name + " \u00b7 " + t("scentWord") + ": " + scent : name + " \u00b7 " + scent;
 }
 /* The order that reaches the shop owner (WhatsApp message + sheet row) is always
    Arabic, whatever language the visitor used. Nothing here follows `lang`. */
@@ -910,7 +910,7 @@ function arItemLabel(key){
   const name = item ? item.name : id;
   if(!scent) return name;
   const isBox = boxes.some(b => b.id === id);
-  return isBox ? name + " (" + arT("scentWord") + ": " + scent + ")" : name + "(" + scent + ")";
+  return isBox ? name + " \u00b7 " + arT("scentWord") + ": " + scent : name + " \u00b7 " + scent;
 }
 function add(id, el){
   const item = allItems().find(x => x.id === id);
@@ -1144,7 +1144,7 @@ function send(){
   const g = document.getElementById("gov").value, ar = AREAS[g] ? " - " + chosenArea : "";
   const free = f === 0 && freeShip();
   let msg = arT("msgIntro");
-  Object.entries(cart).forEach(([k, i]) => { msg += "- " + arItemLabel(k) + " × " + i.qty + " = " + arMoney(i.price * i.qty) + "\n"; });
+  Object.entries(cart).forEach(([k, i]) => { msg += "- " + arItemLabel(k) + " \u00b7 " + arT("qtyWord") + ": " + i.qty + " \u00b7 " + arT("priceWord") + ": " + arMoney(i.price * i.qty) + "\n"; });
   msg += "\n" + arT("msgProducts") + ": " + arMoney(sum()) + "\n";
   msg += arT("msgShipping") + " (" + g + ar + "): " + (free ? arT("msgFree") : arMoney(f)) + "\n";
   msg += arT("msgTotal") + ": " + arMoney(sum() + f) + "\n";
