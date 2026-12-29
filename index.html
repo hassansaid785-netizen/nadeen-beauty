@@ -287,6 +287,14 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 [dir="rtl"] .toast{transform:translate(50%,10px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 [dir="rtl"] .toast.on{transform:translate(50%,0)}
+.fld-err{display:none;color:#b8452f;font-size:12.5px;font-weight:700;line-height:1.5;margin:-5px 0 10px;padding-inline-start:2px}
+.fld-err.on{display:block}
+.nbad{border-color:#c0563f!important;background:#fdf2ef!important;box-shadow:0 0 0 3px rgba(192,86,63,.13)!important;animation:nbShake .42s ease}
+.nbad:focus,.nbad:focus-visible{outline:2px solid rgba(192,86,63,.55);outline-offset:3px}
+@keyframes nbShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.notice{position:fixed;inset-inline:0;top:calc(10px + env(safe-area-inset-top,0px));margin-inline:auto;width:min(92vw,440px);z-index:200;background:var(--g-deep);color:#fff;border-radius:16px;padding:12px 15px;display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.55;box-shadow:0 22px 44px -18px rgba(0,0,0,.6);border:1px solid rgba(201,162,75,.45);opacity:0;transform:translateY(-16px);pointer-events:none;transition:opacity .22s ease,transform .3s cubic-bezier(.2,.9,.2,1)}
+.notice.on{opacity:1;transform:translateY(0);pointer-events:auto}
+.notice-ic{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--g-deep);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px;line-height:1}
 .bump{animation:bump .35s ease}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
 .img img{cursor:zoom-in}
@@ -585,6 +593,7 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <a class="wafab" id="wafab" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
+<div class="notice" id="notice" role="alert" aria-live="assertive" onclick="this.classList.remove('on')"><span class="notice-ic">!</span><span id="noticeTx"></span></div>
 <div class="lb" id="lb" onclick="closeLb()"><button class="lbx" type="button" aria-label="إغلاق">✕</button><img id="lbImg" alt=""></div>
 
 <script>
@@ -918,7 +927,7 @@ function add(id, el){
   let key = id;
   if(item.scent){
     const s = boxChoiceOf(id);
-    if(!s){ alert(t("alertScent")); return; }
+    if(!s){ notice(t("alertScent")); return; }
     key = id + "|" + s;
   }
   if(!cart[key]) cart[key] = {price:item.price, qty:0};
@@ -1095,6 +1104,41 @@ function closeCart(){
 }
 
 /* ---------- toast, lightbox ---------- */
+let noticeT;
+function notice(m){
+  const el = document.getElementById("notice"), tx = document.getElementById("noticeTx");
+  if(!el || !tx){ return; }
+  tx.textContent = m;
+  el.classList.add("on");
+  clearTimeout(noticeT);
+  noticeT = setTimeout(() => el.classList.remove("on"), 4500);
+}
+function fieldErr(id, msg){
+  const e = document.getElementById(id);
+  if(!e){ notice(msg); return; }
+  let er = e.nextElementSibling;
+  if(!er || !er.classList || !er.classList.contains("fld-err")){
+    er = document.createElement("div");
+    er.className = "fld-err";
+    e.parentNode.insertBefore(er, e.nextSibling);
+  }
+  er.textContent = msg;
+  er.classList.add("on");
+  e.classList.remove("nbad");
+  void e.offsetWidth;
+  e.classList.add("nbad");
+  try{ e.scrollIntoView({block:"center", behavior:"smooth"}); }catch(_){}
+  try{ e.focus({preventScroll:true}); }catch(_){}
+}
+function clearErr(id){
+  const e = document.getElementById(id);
+  if(!e){ return; }
+  e.classList.remove("nbad");
+  const er = e.nextElementSibling;
+  if(er && er.classList && er.classList.contains("fld-err")){ er.classList.remove("on"); }
+}
+document.addEventListener("input", e => { const el = e.target; if(el && el.id){ clearErr(el.id); } });
+document.addEventListener("change", e => { const el = e.target; if(el && el.id){ clearErr(el.id); } });
 let toastT;
 function toast(m){
   const el = document.getElementById("toast");
@@ -1123,7 +1167,7 @@ document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeLb(); c
 
 /* ---------- payment + send ---------- */
 function digits(t2){ return t2.replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 1632).replace(/\D/g, ""); }
-function need(id, msg){ alert(msg); const e = document.getElementById(id); if(e && e.focus) e.focus(); }
+function need(id, msg){ fieldErr(id, msg); }
 function payLabel(v){ return v === "cod" ? t("payCod") : v === "insta" ? t("payInsta") : v === "voda" ? t("payVoda") : ""; }
 function payChange(){
   const v = document.getElementById("pay").value, h = document.getElementById("payHint");
@@ -1132,7 +1176,7 @@ function payChange(){
 function send(){
   if(!count()) return;
   const f = shipFee();
-  if(f === null){ alert(t("alertGov")); return; }
+  if(f === null){ fieldErr("gov", t("alertGov")); return; }
   const n = document.getElementById("name").value.trim(),
         a = document.getElementById("addr").value.trim(),
         pay = document.getElementById("pay").value;
