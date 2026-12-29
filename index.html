@@ -291,6 +291,9 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .fld-err.on{display:block}
 .nbad{border-color:#c0563f!important;background:#fdf2ef!important;box-shadow:0 0 0 3px rgba(192,86,63,.13)!important;animation:nbShake .42s ease}
 .nbad:focus,.nbad:focus-visible{outline:2px solid rgba(192,86,63,.55);outline-offset:3px}
+.pills-bad{animation:nbShake .42s ease}
+.pills-bad .scent-pill:not([disabled]){border-color:#c0563f;color:#b8452f}
+.fld-err.pills-err{margin:2px 0 10px}
 @keyframes nbShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .notice{position:fixed;inset-inline:0;top:calc(10px + env(safe-area-inset-top,0px));margin-inline:auto;width:min(92vw,440px);z-index:200;background:var(--g-deep);color:#fff;border-radius:16px;padding:12px 15px;display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.55;box-shadow:0 22px 44px -18px rgba(0,0,0,.6);border:1px solid rgba(201,162,75,.45);opacity:0;transform:translateY(-16px);pointer-events:none;transition:opacity .22s ease,transform .3s cubic-bezier(.2,.9,.2,1)}
 .notice.on{opacity:1;transform:translateY(0);pointer-events:auto}
@@ -634,6 +637,7 @@ const I18N = {
     pickScentOpt: "اختار رائحة المخمرية", soldoutWord: "سولد أوت",
     toastAdded: "اتضاف للسلة ✓",
     alertScent: "اختار رائحة المخمرية الأول",
+    alertBoxScent: "اختار رائحة المخمرية للبوكس الأول",
     alertGov: "اختار المحافظة والمنطقة الأول",
     alertName: "اكتب اسمك بالكامل",
     alertPhone: "اكتب رقم موبايل صحيح من 11 رقم، بيبدأ بـ 010 أو 011 أو 012 أو 015",
@@ -678,6 +682,7 @@ const I18N = {
     pickScentOpt: "Choose a mukhammariya scent", soldoutWord: "sold out",
     toastAdded: "Added to cart ✓",
     alertScent: "Choose a mukhammariya scent first",
+    alertBoxScent: "Choose a mukhammariya scent for the box first",
     alertGov: "Choose the governorate and area first",
     alertName: "Write your full name",
     alertPhone: "Enter a valid 11-digit mobile number starting with 010, 011, 012 or 015",
@@ -798,10 +803,11 @@ const boxChoice = {};
 function boxChoiceOf(id){
   const c = boxChoice[id];
   if(c && !soldScents.includes(c)) return c;
-  return scents.find(s => !soldScents.includes(s)) || "";
+  return "";
 }
 function setBoxChoice(id, scent){
   boxChoice[id] = scent;
+  scentErrClear(id);
   updatePills();
 }
 function boxUnits(id){
@@ -927,7 +933,7 @@ function add(id, el){
   let key = id;
   if(item.scent){
     const s = boxChoiceOf(id);
-    if(!s){ notice(t("alertScent")); return; }
+    if(!s){ scentErr(id, t(boxes.some(b => b.id === id) ? "alertBoxScent" : "alertScent")); return; }
     key = id + "|" + s;
   }
   if(!cart[key]) cart[key] = {price:item.price, qty:0};
@@ -1129,6 +1135,29 @@ function fieldErr(id, msg){
   e.classList.add("nbad");
   try{ e.scrollIntoView({block:"center", behavior:"smooth"}); }catch(_){}
   try{ e.focus({preventScroll:true}); }catch(_){}
+}
+function scentErr(id, msg){
+  const host = document.querySelector('.scent-pills[data-pills="' + id + '"]');
+  if(!host){ notice(msg); return; }
+  let er = host.nextElementSibling;
+  if(!er || !er.classList || !er.classList.contains("fld-err")){
+    er = document.createElement("div");
+    er.className = "fld-err pills-err";
+    host.parentNode.insertBefore(er, host.nextSibling);
+  }
+  er.textContent = msg;
+  er.classList.add("on");
+  host.classList.remove("pills-bad");
+  void host.offsetWidth;
+  host.classList.add("pills-bad");
+  try{ host.scrollIntoView({block:"center", behavior:"smooth"}); }catch(_){}
+}
+function scentErrClear(id){
+  const host = document.querySelector('.scent-pills[data-pills="' + id + '"]');
+  if(!host){ return; }
+  host.classList.remove("pills-bad");
+  const er = host.nextElementSibling;
+  if(er && er.classList && er.classList.contains("fld-err")){ er.classList.remove("on"); }
 }
 function clearErr(id){
   const e = document.getElementById(id);
