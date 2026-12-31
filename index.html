@@ -1551,7 +1551,6 @@ function applyLang(){
   refresh();
   payChange();
   renderReviews();
-  if(Date.now() >= new Date("2027-01-01T00:00:00+02:00").getTime()){ document.getElementById("cdEnd").textContent = t("offerEnded"); }
 }
 function toggleLang(){
   lang = lang === "ar" ? "en" : "ar";
