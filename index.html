@@ -370,6 +370,51 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.cd-nums .n.in,.cd-nums .n.out{animation:none}}
 .cd-nums i{color:var(--gold);font-style:normal;font-size:14px;opacity:.9}
 @media(max-width:400px){.cd{padding:8px 13px;gap:7px}.cd-nums{gap:5px}.cd-nums b{min-width:34px;padding:4px 6px 3px;font-size:13.5px}.cd-nums b small{font-size:9px}}
+
+/* ---------- reviews ---------- */
+[hidden]{display:none!important}
+.q-note{margin:0 0 13px;font-size:13px;font-weight:700;color:var(--mut)}
+.q-grid{display:grid;gap:12px;margin-bottom:26px}
+@media(min-width:760px){.q-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.q-grid{grid-template-columns:1fr 1fr 1fr}}
+.q-card{margin:0;background:radial-gradient(130% 90% at 10% -22%,#fff 0%,rgba(255,255,255,0) 46%),linear-gradient(168deg,#fffefb,#fdf9f1);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 18px 14px;box-shadow:var(--sh-sm)}
+.q-card p{margin:0;font-size:14.5px;line-height:1.78;color:#26332c;overflow-wrap:anywhere}
+.q-card figcaption{margin-top:10px;font-size:12.5px;font-weight:800;color:var(--g);opacity:.8}
+.rev-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.rev-score{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 16px;box-shadow:var(--sh-sm)}
+.rev-score b{font-size:25px;font-weight:800;color:var(--g);line-height:1}
+.rev-score small{color:var(--mut);font-size:13px}
+.rs{display:inline-flex;gap:1px;font-size:15px;line-height:1;color:var(--gold);direction:ltr}
+.rs i{color:rgba(31,77,58,.28);font-style:normal}
+.rev-write{border:1px solid var(--g);background:var(--g);color:#fff;border-radius:999px;padding:11px 24px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.rev-write:hover{background:var(--g-deep);border-color:var(--g-deep)}
+.rev-list{display:grid;gap:12px}
+@media(min-width:760px){.rev-list{grid-template-columns:1fr 1fr}}
+.rev-card{background:radial-gradient(130% 90% at 10% -22%,#fff 0%,rgba(255,255,255,0) 46%),linear-gradient(168deg,#fffefb,#fdf9f1);border:1px solid var(--line);border-radius:var(--r-sm);padding:17px 18px 15px;box-shadow:var(--sh-sm)}
+.rev-card .rev-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.rev-card .rev-n{font-weight:800;font-size:15px;color:var(--ink)}
+.rev-card p{margin:6px 0 0;font-size:14.5px;line-height:1.72;color:#26332c;overflow-wrap:anywhere}
+.rev-card .rev-d{font-size:12px;color:var(--mut);margin-top:9px}
+.rev-empty{text-align:center;color:var(--mut);font-size:14px;margin:4px 0 0}
+.rev-more{display:block;margin:18px auto 0;border:1px solid var(--line-2);background:transparent;color:var(--g);border-radius:999px;padding:10px 26px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.rev-more:hover{border-color:var(--g)}
+.rev-form{margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:var(--sh-sm);max-width:620px}
+.rev-form h3{margin:0 0 16px;font-size:19px;font-weight:800;color:var(--ink)}
+.rev-field{margin-bottom:14px}
+.rev-field label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.rev-field input,.rev-field textarea{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:.15s}
+.rev-field input:focus,.rev-field textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(31,77,58,.1)}
+.rev-field textarea{resize:vertical;min-height:96px}
+.rev-pick{display:flex;gap:4px;justify-content:flex-start}
+.rev-pick .st{background:none;border:0;font-size:32px;line-height:1;color:rgba(31,77,58,.18);cursor:pointer;padding:0 2px;transition:.12s}
+.rev-pick .st.on{color:var(--gold)}
+.rev-err{display:none;color:#b3261e;font-size:13.5px;font-weight:700;margin:2px 0 12px}
+.rev-err.show{display:block}
+.rev-ok{display:none;color:var(--g);font-size:14px;font-weight:700;margin:2px 0 12px}
+.rev-ok.show{display:block}
+.rev-send{width:100%;border:0;background:var(--g);color:#fff;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:.2s}
+.rev-send:hover{background:var(--g-deep)}
+.rev-send:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -474,6 +519,7 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <nav class="nav" id="nav" aria-label="روابط الموقع">
       <a href="#boxes" data-i18n="navBoxes">البوكسات</a>
       <a href="#products" data-i18n="navProducts">المنتجات</a>
+      <a href="#reviews" data-i18n="navReviews">التقييمات</a>
       <a href="#about" data-i18n="navAbout">من نحن</a>
     </nav>
     <div class="hdr-act">
@@ -545,6 +591,67 @@ body.hasbar .wafab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
           </figure>
         </aside>
       </div>
+    </div>
+  </section>
+
+
+  <section class="sec-block" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec" data-i18n="reviewsTitle">آراء العملاء</h2>
+        <span class="hair"></span>
+      </div>
+
+      <p class="q-note" data-i18n="revQuotesNote">من رسايل عملائنا على إنستجرام</p>
+      <div class="q-grid">
+        <figure class="q-card"><p>وأنا معاها، وعن تجربة: بعد ما شعري كان كتير تعبان، زيت الحصان هو اللي علاجه بكل مصدقية</p><figcaption>— أميرة رمضان</figcaption></figure>
+        <figure class="q-card"><p>زيت الحصان بيخلي البيبي هير يطلع أسرع من مليون مرسيدس</p><figcaption>— حنين</figcaption></figure>
+        <figure class="q-card"><p>يخبل، أحلى منتج. اللي ياخذ من هذا المنتج ما يخسر أبد</p><figcaption>— عميلة نادين</figcaption></figure>
+        <figure class="q-card"><p>حبيت عطر الشعر، اليوم استخدمته عند عهد. بدي أشوف حد نازل بلجيكا يجيبلي واحد</p><figcaption>— عميلة نادين</figcaption></figure>
+        <figure class="q-card"><p>يعطيكي العافية، جربت زيت الحصان والحمد لله بدأ يطلعلي بيبي هير، وإن شاء الله مع الاستمرار بيصير أكتر. وحبيت سيروم الشعر كتير، والغسول الهدية كتير كتير حبيته</p><figcaption>— آلاء</figcaption></figure>
+        <figure class="q-card"><p>والله يا ندون جبت كل المنتجات المصرية وغيرها للشعر وشعري وقع أكتر، لحد ما جبت الباكيج تبعك وبجرب فيه من زيت لاماسك وكله، وبحس أصلًا فروة راسي مرتاحة، وإن شاء الله بيوقف التساقط وبيكثف شعري. موفقة حبيبتي</p><figcaption>— عميلة نادين</figcaption></figure>
+        <figure class="q-card"><p>الكل يشوفها ما شاء الله شو طوالن شعرها صار وكثيف. جبت علبتين، أول علبة كل أسبوع مرة وبعدها بلشت كل أسبوع مرتين. بس ما شاء الله تبارك الرحمن عنجد إنه رهيب، الله يباركلك</p><figcaption>— عميلة نادين</figcaption></figure>
+        <figure class="q-card"><p>كنت بعمل ليزر والكل يسألني شو حاطة ريحة وكيف شعرك بيلمع هيك، وأنا حاطة من الزيت تاعك ومن المخمرية. و٣ بنات أخدو حسابك وهيطلبوا زبيطهم</p><figcaption>— عميلة نادين</figcaption></figure>
+        <figure class="q-card"><p>فدييييت، للشعر مش معتمدة غير منتجاتك، توب التوب</p><figcaption>— عميلة نادين</figcaption></figure>
+      </div>
+
+      <div class="rev-top">
+        <div class="rev-score" id="revScore" hidden>
+          <b id="revAvg">5.0</b>
+          <span id="revStars" aria-hidden="true"></span>
+          <small id="revCount"></small>
+        </div>
+        <button class="rev-write" type="button" id="revWriteBtn" data-i18n="revWrite">اكتب رأيك</button>
+      </div>
+
+      <div class="rev-list" id="revList"></div>
+      <p class="rev-empty" id="revEmpty" data-i18n="revEmpty" hidden>لسه مفيش تقييمات — كن أول واحد يكتب رأيه.</p>
+      <button class="rev-more" type="button" id="revMore" hidden data-i18n="revMore">عرض المزيد</button>
+
+      <form class="rev-form" id="revForm" hidden novalidate>
+        <h3 data-i18n="revFormTitle">شاركنا رأيك</h3>
+        <div class="rev-field">
+          <label for="revName" data-i18n="revNameLabel">اسمك</label>
+          <input id="revName" type="text" maxlength="40" autocomplete="name" data-i18n-ph="revNamePh" placeholder="مثال: سارة">
+        </div>
+        <div class="rev-field">
+          <label data-i18n="revStarsLabel">تقييمك</label>
+          <div class="rev-pick" id="revPick" role="radiogroup" aria-label="تقييمك">
+            <button type="button" class="st" data-v="1" aria-label="1">★</button>
+            <button type="button" class="st" data-v="2" aria-label="2">★</button>
+            <button type="button" class="st" data-v="3" aria-label="3">★</button>
+            <button type="button" class="st" data-v="4" aria-label="4">★</button>
+            <button type="button" class="st" data-v="5" aria-label="5">★</button>
+          </div>
+        </div>
+        <div class="rev-field">
+          <label for="revText" data-i18n="revTextLabel">رأيك</label>
+          <textarea id="revText" rows="4" maxlength="500" data-i18n-ph="revTextPh" placeholder="اكتب تجربتك مع المنتجات..."></textarea>
+        </div>
+        <div class="rev-err" id="revErr" role="alert"></div>
+        <div class="rev-ok" id="revOk" role="status"></div>
+        <button class="rev-send" type="submit" id="revSend" data-i18n="revSend">ابعت التقييم</button>
+      </form>
     </div>
   </section>
 
@@ -650,6 +757,25 @@ const I18N = {
     msgFree: "مجاني (عرض)", scentWord: "مخمرية", qtyWord: "الكمية", priceWord: "السعر",
     cdPrefix: "⏳ العرض بيخلص بعد", cdDay: "يوم", cdHour: "ساعة", cdMin: "دقيقة", cdSec: "ثانية",
     cdEnd: "١ يناير ٢٠٢٧", offerEnded: "العرض خلص",
+    navReviews: "التقييمات",
+    reviewsTitle: "آراء العملاء",
+    revWrite: "اكتب رأيك", revMore: "عرض المزيد",
+    revQuotesNote: "من رسايل عملائنا على إنستجرام",
+    revEmpty: "لسه مفيش تقييمات على السايت — كن أول واحد يقيّم.",
+    revCount: "من {n} تقييم",
+    revFormTitle: "شاركنا رأيك",
+    revNameLabel: "اسمك", revNamePh: "مثال: سارة",
+    revStarsLabel: "تقييمك",
+    revTextLabel: "رأيك", revTextPh: "اكتب تجربتك مع المنتجات...",
+    revSend: "ابعت التقييم", revSending: "بيتبعت...",
+    revThanks: "شكراً! تقييمك اتنشر ✓",
+    revErrName: "اكتب اسمك الأول",
+    revErrShort: "اكتب رأيك في 10 حروف على الأقل",
+    revErrLink: "ممنوع تحط روابط في التقييم",
+    revErrPhone: "ممنوع تحط أرقام تليفون في التقييم",
+    revErrSlow: "استنى شوية قبل ما تبعت تاني",
+    revErrNet: "مش عارف أوصل، جرب تاني",
+    revErrGeneric: "حصلت مشكلة، جرب تاني",
     videoLabel: "فيديو نادين بيوتي",
     waHello: "أهلاً نادين بيوتي، عندي استفسار",
     promo: ["🎁 عرض رأس السنة · خصم ٣٠٪", "🎁 بوكس عادي بسعر 1100 جنيه بدل 1570", "🎁 بوكس ميديام بسعر 1520 جنيه بدل 2170", "🚚 شامبو + بلسم + هير ماسك = توصيل مجاني", "🚚 شامبو + بلسم + هير ماسك + أي بوكس = توصيل مجاني"]
@@ -695,6 +821,25 @@ const I18N = {
     msgFree: "Free (offer)", scentWord: "Mukhammariya", qtyWord: "Qty", priceWord: "Price",
     cdPrefix: "⏳ Offer ends in", cdDay: "days", cdHour: "hours", cdMin: "mins", cdSec: "secs",
     cdEnd: "1 January 2027", offerEnded: "Offer ended",
+    navReviews: "Reviews",
+    reviewsTitle: "What customers say",
+    revWrite: "Write a review", revMore: "Show more",
+    revQuotesNote: "From our customers' messages on Instagram",
+    revEmpty: "No site reviews yet — be the first to rate.",
+    revCount: "from {n} reviews",
+    revFormTitle: "Share your experience",
+    revNameLabel: "Your name", revNamePh: "e.g. Sara",
+    revStarsLabel: "Your rating",
+    revTextLabel: "Your review", revTextPh: "Tell us how the products worked for you...",
+    revSend: "Post review", revSending: "Posting...",
+    revThanks: "Thank you! Your review is live ✓",
+    revErrName: "Please write your name first",
+    revErrShort: "Please write at least 10 characters",
+    revErrLink: "Links are not allowed in a review",
+    revErrPhone: "Phone numbers are not allowed in a review",
+    revErrSlow: "Please wait a moment before posting again",
+    revErrNet: "Could not reach the server, please try again",
+    revErrGeneric: "Something went wrong, please try again",
     videoLabel: "Nadeen Beauty video",
     waHello: "Hello Nadeen Beauty, I have a question",
     promo: ["🎁 New Year offer · 30% off", "🎁 Classic box for 1100 EGP instead of 1570", "🎁 Medium box for 1520 EGP instead of 2170", "🚚 Shampoo + conditioner + hair mask = free delivery", "🚚 Shampoo + conditioner + hair mask + any box = free delivery"]
@@ -1244,6 +1389,153 @@ function send(){
 }
 
 /* ---------- language switch ---------- */
+
+/* ---------- reviews ---------- */
+const REVIEWS_API = "https://script.google.com/macros/s/AKfycbztYdZHTgBEL9Dw3EKwgI-8qQyMSuQXb5WQ_e50j7jfLmWU5llp2va1LK0n39hsug6r/exec";
+let REV = null, REV_SHOW = 6, REV_PICK = 5, REV_TOKEN = "";
+
+try{
+  REV_TOKEN = localStorage.getItem("nadeen-rev-token") || "";
+  if(!REV_TOKEN){
+    REV_TOKEN = "t" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem("nadeen-rev-token", REV_TOKEN);
+  }
+}catch(e){ REV_TOKEN = "t" + Math.random().toString(36).slice(2); }
+
+function revEsc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function revStars(n){
+  n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
+  return '<span class="rs">' + new Array(n+1).join("\u2605") + '<i>' + new Array(6-n).join("\u2605") + '</i></span>';
+}
+
+function renderReviews(){
+  const list = document.getElementById("revList");
+  if(!list) return;
+  const empty = document.getElementById("revEmpty");
+  const more  = document.getElementById("revMore");
+  const score = document.getElementById("revScore");
+  if(!REV) return;
+  if(!REV.length){
+    list.innerHTML = ""; empty.hidden = false; more.hidden = true; score.hidden = true;
+    return;
+  }
+  empty.hidden = true;
+  let sum = 0;
+  for(let i = 0; i < REV.length; i++) sum += (parseInt(REV[i].stars, 10) || 5);
+  const avg = sum / REV.length;
+  document.getElementById("revAvg").textContent = avg.toFixed(1);
+  document.getElementById("revStars").innerHTML = revStars(Math.round(avg));
+  document.getElementById("revCount").textContent = t("revCount").replace("{n}", REV.length);
+  score.hidden = false;
+  let html = "";
+  const slice = REV.slice(0, REV_SHOW);
+  for(let i = 0; i < slice.length; i++){
+    const r = slice[i];
+    html += '<article class="rev-card">'
+         +  '<div class="rev-h"><span class="rev-n">' + revEsc(r.name) + '</span>' + revStars(r.stars) + '</div>'
+         +  '<p>' + revEsc(r.text) + '</p>'
+         +  (r.date ? '<div class="rev-d">' + revEsc(r.date) + '</div>' : '')
+         +  '</article>';
+  }
+  list.innerHTML = html;
+  more.hidden = REV.length <= REV_SHOW;
+}
+
+function loadReviews(){
+  window.__nadeenReviews = function(data){
+    REV = (data && data.items) ? data.items : [];
+    renderReviews();
+  };
+  const s = document.createElement("script");
+  s.src = REVIEWS_API + "?callback=__nadeenReviews&t=" + Date.now();
+  s.onerror = function(){ REV = []; renderReviews(); };
+  document.head.appendChild(s);
+}
+
+function revShowMsg(kind, key){
+  const err = document.getElementById("revErr");
+  const ok  = document.getElementById("revOk");
+  err.classList.remove("show"); ok.classList.remove("show");
+  if(kind === "ok"){ ok.textContent = t(key); ok.classList.add("show"); }
+  else { err.textContent = t(key); err.classList.add("show"); }
+}
+
+(function(){
+  const form = document.getElementById("revForm");
+  if(!form) return;
+
+  const btnWrite = document.getElementById("revWriteBtn");
+  btnWrite.addEventListener("click", function(){
+    form.hidden = !form.hidden;
+    if(!form.hidden) form.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  const picks = document.querySelectorAll("#revPick .st");
+  function paintPick(){
+    for(let i = 0; i < picks.length; i++){
+      picks[i].classList.toggle("on", parseInt(picks[i].getAttribute("data-v"), 10) <= REV_PICK);
+    }
+  }
+  for(let i = 0; i < picks.length; i++){
+    picks[i].addEventListener("click", function(){
+      REV_PICK = parseInt(this.getAttribute("data-v"), 10);
+      paintPick();
+    });
+  }
+  paintPick();
+
+  document.getElementById("revMore").addEventListener("click", function(){
+    REV_SHOW += 6; renderReviews();
+  });
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    const nameEl = document.getElementById("revName");
+    const textEl = document.getElementById("revText");
+    const sendEl = document.getElementById("revSend");
+    const name = nameEl.value.trim();
+    const text = textEl.value.trim();
+
+    if(!name){ revShowMsg("err", "revErrName"); nameEl.focus(); return; }
+    if(text.length < 10){ revShowMsg("err", "revErrShort"); textEl.focus(); return; }
+    if(/https?:\/\/|www\./i.test(text)){ revShowMsg("err", "revErrLink"); return; }
+
+    sendEl.disabled = true;
+    sendEl.textContent = t("revSending");
+
+    const body = new URLSearchParams();
+    body.set("action", "add");
+    body.set("name", name);
+    body.set("stars", String(REV_PICK));
+    body.set("text", text);
+    body.set("token", REV_TOKEN);
+
+    fetch(REVIEWS_API, {method:"POST", body:body})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        sendEl.disabled = false;
+        sendEl.textContent = t("revSend");
+        if(d && d.ok){
+          textEl.value = "";
+          revShowMsg("ok", "revThanks");
+          loadReviews();
+        } else {
+          const map = {short:"revErrShort", link:"revErrLink", phone:"revErrPhone", slow:"revErrSlow"};
+          revShowMsg("err", (d && map[d.error]) ? map[d.error] : "revErrGeneric");
+        }
+      })
+      .catch(function(){
+        sendEl.disabled = false;
+        sendEl.textContent = t("revSend");
+        revShowMsg("err", "revErrNet");
+      });
+  });
+})();
+
 function applyLang(){
   const html = document.documentElement;
   html.setAttribute("lang", lang);
@@ -1265,6 +1557,7 @@ function applyLang(){
   renderGov();
   refresh();
   payChange();
+  renderReviews();
   if(Date.now() >= new Date("2027-01-01T00:00:00+02:00").getTime()){ document.getElementById("cdEnd").textContent = t("offerEnded"); }
 }
 function toggleLang(){
@@ -1333,6 +1626,7 @@ function toggleLang(){
   if(q === "en" || q === "ar") lang = q;
   else if(saved === "en" || saved === "ar") lang = saved;
   applyLang();
+  loadReviews();
   document.getElementById("wafab").addEventListener("click", () => track("whatsapp_chat"));
 })();
 
